@@ -20,6 +20,14 @@ REQUIRED_REPOSITORY_FILES = frozenset({
     "tests/conformance.md", "tests/test_validate_definitions.py",
     "tests/test_validate_release_archive.py",
     ".copilot/skills/command-runner/SKILL.md",
+    ".copilot/skills/engineering-workflow/SKILL.md",
+    "packages/copilot/skills/engineering-workflow/SKILL.md",
+    ".copilot/skills/engineering-workflow/references/playbooks.md",
+    "packages/copilot/skills/engineering-workflow/references/playbooks.md",
+    ".copilot/skills/engineering-workflow/references/UPSTREAM.md",
+    "packages/copilot/skills/engineering-workflow/references/UPSTREAM.md",
+    ".copilot/skills/engineering-workflow/references/LICENSE",
+    "packages/copilot/skills/engineering-workflow/references/LICENSE",
     ".copilot/skills/task-reflection/SKILL.md",
     "packages/copilot/skills/task-reflection/SKILL.md",
     ".copilot/skills/test-design/SKILL.md",
@@ -176,7 +184,7 @@ def validate_repository(root: Path) -> ValidationResult:
         if name == "Orchestrator":
             for needed in ("task", "store_memory", "vote_memory", "read_memories"):
                 require(needed in tools, "Orchestrator: missing delegation or memory tool " + needed, errors)
-            require(meta.get("skills") == ["task-reflection"],
+            require(meta.get("skills") == ["task-reflection", "engineering-workflow"],
                     "Orchestrator: must preload task-reflection Skill", errors)
             for marker in ("before drafting the TFR", "when evidence becomes reliable",
                            "standing opt-in", "without a separate TFR/TFC"):
@@ -225,7 +233,7 @@ def validate_repository(root: Path) -> ValidationResult:
                         and all(isinstance(task.get(key), list) for key in ("grants", "context", "deliver")),
                         "Orchestrator: invalid Task Card YAML template structure", errors)
         elif name == "Executor":
-            require(meta.get("skills") == ["command-runner", "test-design"],
+            require(meta.get("skills") == ["command-runner", "test-design", "engineering-workflow"],
                     "Executor: command-runner and test-design Skills required", errors)
             for expected_tool in ("read", "search", "web", "edit", "execute",
                                   "browser/readPage", "github/create_pull_request"):
@@ -235,7 +243,7 @@ def validate_repository(root: Path) -> ValidationResult:
         else:
             require("execute" in tools,
                     "Reviewer: fixed CommandRunner execution required", errors)
-            require(meta.get("skills") == ["command-runner", "code-review"],
+            require(meta.get("skills") == ["command-runner", "code-review", "engineering-workflow"],
                     "Reviewer: command-runner and code-review Skills required", errors)
             require(not any(
                 tool in ("edit", "agent", "task") or tool.startswith(("edit/", "browser/"))
@@ -365,6 +373,20 @@ def validate_repository(root: Path) -> ValidationResult:
                        "verification credibility", "modified criteria alone"):
             require(phrase.lower() in review_body.lower(),
                     "code-review: missing diff-first investigation rule " + phrase, errors)
+
+    engineering = root / ".copilot/skills/engineering-workflow/SKILL.md"
+    if engineering.is_file():
+        engineering_meta, engineering_body = read_agent(engineering, errors)
+        require(engineering_meta.get("name") == "engineering-workflow"
+                and isinstance(engineering_meta.get("description"), str)
+                and engineering_meta.get("user-invocable") is False
+                and "allowed-tools" not in engineering_meta
+                and "tools" not in engineering_meta,
+                "engineering-workflow: invalid identity or elevated tool permissions", errors)
+        for phrase in ("It grants no tools", "take precedence",
+                       "inside the approved boundary", "missing permission"):
+            require(phrase.lower() in engineering_body.lower(),
+                    "engineering-workflow: missing authority boundary " + phrase, errors)
 
     skill_root, skill_bundle = root / ".copilot/skills", root / "packages/copilot/skills"
     if skill_root.is_dir():
