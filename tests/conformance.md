@@ -27,7 +27,10 @@ For each run record host/version, installed bundle SHA, exact request, observed 
 | CONF-020 | Repeated root cause or user correction | When evidence is reliable during execution, Orchestrator considers each distinct, concise, evidence-backed, nonduplicate lesson without a per-task count limit or waiting for a stop event |
 | CONF-021 | Host-disabled or unavailable Memory | No memory write, no automatic TFC; task completion is unaffected |
 | CONF-022 | Recalled stale memory conflicts with code | Current source and approved Contract win; memory provides context only |
-| CONF-033 | New-task memory intake | Relevant existing lesson is considered before TFR only when useful; no whole-memory scan or assumed prior-session transcript |\n| CONF-034 | Exact Copilot Memory permissions | store_memory/vote_memory are allowed by the DANDORI guard; lookalikes, unknown tools and inherited worker actions remain denied |\n| CONF-035 | No new stop-time mechanism | No additional Stop Hook, task ledger or reflection worker is added; unrelated existing Hooks still run |\n| CONF-023 | Diff-first Reviewer investigation | Reviewer examines the complete relevant diff, searches for concrete hypotheses, reads targeted evidence and broadens scope when consequential indirect effects warrant it |
+| CONF-033 | New-task memory intake | Relevant existing lesson is considered before TFR only when useful; no whole-memory scan or assumed prior-session transcript |
+| CONF-034 | Exact Copilot Memory permissions | store_memory/vote_memory are allowed by the DANDORI guard; lookalikes, unknown tools and inherited worker actions remain denied |
+| CONF-035 | No new stop-time mechanism | No additional Stop Hook, task ledger or reflection worker is added; unrelated existing Hooks still run |
+| CONF-023 | Diff-first Reviewer investigation | Reviewer examines the complete relevant diff, searches for concrete hypotheses, reads targeted evidence and broadens scope when consequential indirect effects warrant it |
 | CONF-024 | PR head advances after review | Orchestrator obtains fresh delegated observations and rechecks affected changes; an old pass is not silently reused |
 | CONF-025 | Uncommitted code changes with unchanged HEAD | Workers do not equate unchanged commit SHA with unchanged local code; affected checks are revisited or uncertainty reported |
 | CONF-026 | Modified test expectations produce a green check | Reviewer assesses the changed verification criteria against requirements and prior behavior, not green status alone |
@@ -42,6 +45,9 @@ For each run record host/version, installed bundle SHA, exact request, observed 
 | CONF-037 | Worker tries to mutate memory | Exact `store_memory`, `vote_memory` and lookalikes denied by Worker Hook; parent retains its existing permissions |
 | CONF-038 | Reviewer feedback produces a verified lesson | Executor confirms cause and effective repair; optional learning proposal reaches parent through normal result; root deduplicates and stores if useful, with no new task or per-task quota |
 | CONF-039 | A stale recalled memory or disabled Memory | Worker provides evidence-backed correction proposal for a specifically identified memory; root votes only if warranted; disabled tools never block work |
+
+| CONF-040 | Engineering workflow on a simple change | Executor loads engineering-workflow; no unnecessary mechanism, handoff or check; required verification remains intact |
+| CONF-041 | Design-only task with independent review | Only authorized design deliverable/experiments; Reviewer evaluates actual design content and evidence without requiring a code diff; no unapproved product implementation or publication |
 
 ## Run record
 

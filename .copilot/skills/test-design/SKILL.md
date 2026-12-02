@@ -32,3 +32,4 @@ Use when writing or changing tests, or selecting verification for a meaningful b
 
 - For bug fixes, when feasible verify the test fails against the buggy behavior and passes after the fix. Check assertion strength, determinism and the actual behavior exercised; green status alone does not prove quality.
 - Run only authorized, registered checks through CommandRunner. Never bypass permission boundaries or weaken assertions, fixtures or validation criteria to get a passing result.
+- For measured performance changes, compare equivalent conditions and correct outputs against a baseline. Check errors and whether the work occurred; repeat measurements when noise may change the conclusion. Report limitations instead of an unsupported speedup.

@@ -10,9 +10,13 @@ Bounded adaptive orchestration for the GitHub Copilot harness (including Copilot
 | --- | --- |
 | Orchestrator | TFR/TFC human approval, approved Contract, task delegation, conflict handling, result verification |
 | Executor | Investigation, design, code changes, registered tests, in-scope fixes, shared-tab UI and approved GitHub actions |
-| Reviewer | Independent code/PR review, optionally registered source-preserving tests; never edits or remote writes |
+| Reviewer | Independent design/code/PR review, optionally registered source-preserving tests; never edits or remote writes |
 
 A single Executor handles one cohesive task from investigation through repair. Independent research can use multiple Executor instances; overlapping or unknown writes must be serialized.
+
+## Engineering workflow
+
+Executor loads `engineering-workflow`: evidence-driven diagnosis, domain modeling, proportionate verification and the simplest sufficient design. Prefer existing mechanisms and practical recovery to speculative complexity. Reviewer also evaluates consequential overengineering and design deliverables. These methods never expand approved permissions or replace required verification. Adapted from Pstack; see the [MIT notice and source](.copilot/skills/engineering-workflow/PSTACK-NOTICE.md).
 
 ## Contract and delegation
 
@@ -33,7 +37,7 @@ Executor and Reviewer selectively use `read_memories` for relevant lessons; neit
 ## Installation
 
 1. Follow the existing [CommandRunner installation guide](.copilot/skills/command-runner/references/README.md) and enable Copilot custom-agent hooks.
-2. Install profiles from packages/copilot/agents and Skills from packages/copilot/skills.
+2. Install profiles from `packages/copilot/agents` and complete Skill directories from `packages/copilot/skills`, including `engineering-workflow/PSTACK-NOTICE.md`.
 3. Delete previously installed Researcher.agent.md, Writer.agent.md, and any obsolete `target: vscode` profiles; verify Orchestrator, Executor, Reviewer use `target: github-copilot`.
 4. Confirm GitHub Host approval and parent-tool direct invocation guard work. The parent temporarily exposes worker tools for the Copilot subagent-tool visibility workaround; its Hook rejects direct use. Both `.copilot/agents` and `packages/copilot/agents` contain identical Copilot-native profiles with no Local-harness conversion.
 

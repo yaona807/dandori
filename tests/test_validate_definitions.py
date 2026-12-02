@@ -293,6 +293,32 @@ class ValidatorMutationTests(unittest.TestCase):
             path.write_text(path.read_text().replace("  - test-design\n", "", 1))
             self.assert_invalid(repo, "Executor: command-runner and test-design Skills required")
 
+    def test_executor_requires_engineering_workflow_skill(self):
+        temp, repo = self.make_repo()
+        with temp:
+            path = repo / ".copilot/agents/Executor.agent.md"
+            path.write_text(path.read_text().replace("  - engineering-workflow\n", "", 1))
+            self.assert_invalid(repo, "engineering-workflow also required")
+
+    def test_engineering_workflow_required_files(self):
+        for name in ("SKILL.md", "PSTACK-NOTICE.md"):
+            with self.subTest(name=name):
+                temp, repo = self.make_repo()
+                with temp:
+                    relative = ".copilot/skills/engineering-workflow/" + name
+                    (repo / relative).unlink()
+                    self.assert_invalid(repo, "missing required repository file: " + relative)
+
+    def test_engineering_workflow_cannot_grant_tools(self):
+        for field in ("allowed-tools: [execute]", "tools: [edit]", "user-invocable: true"):
+            with self.subTest(field=field):
+                temp, repo = self.make_repo()
+                with temp:
+                    path = repo / ".copilot/skills/engineering-workflow/SKILL.md"
+                    replacement = field if field.startswith("user-invocable:") else "user-invocable: false\n" + field
+                    path.write_text(path.read_text().replace("user-invocable: false", replacement, 1))
+                    self.assert_invalid(repo, "engineering-workflow: invalid Skill identity or metadata")
+
     def test_test_design_skill_cannot_grant_tools(self):
         temp, repo = self.make_repo()
         with temp:

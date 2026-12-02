@@ -24,6 +24,10 @@ REQUIRED_REPOSITORY_FILES = frozenset({
     "packages/copilot/skills/task-reflection/SKILL.md",
     ".copilot/skills/test-design/SKILL.md",
     "packages/copilot/skills/test-design/SKILL.md",
+    ".copilot/skills/engineering-workflow/SKILL.md",
+    ".copilot/skills/engineering-workflow/PSTACK-NOTICE.md",
+    "packages/copilot/skills/engineering-workflow/SKILL.md",
+    "packages/copilot/skills/engineering-workflow/PSTACK-NOTICE.md",
     ".copilot/skills/command-runner/scripts/cli.mjs",
     ".copilot/skills/command-runner/scripts/hook.mjs",
     ".copilot/skills/command-runner/scripts/orchestrator-guard.mjs",
@@ -225,8 +229,8 @@ def validate_repository(root: Path) -> ValidationResult:
                         and all(isinstance(task.get(key), list) for key in ("grants", "context", "deliver")),
                         "Orchestrator: invalid Task Card YAML template structure", errors)
         elif name == "Executor":
-            require(meta.get("skills") == ["command-runner", "test-design"],
-                    "Executor: command-runner and test-design Skills required", errors)
+            require(meta.get("skills") == ["command-runner", "test-design", "engineering-workflow"],
+                    "Executor: command-runner and test-design Skills required; engineering-workflow also required", errors)
             for expected_tool in ("read", "search", "web", "edit", "execute",
                                   "browser/readPage", "github/create_pull_request"):
                 require(expected_tool in tools, "Executor: missing tool " + expected_tool, errors)
@@ -353,6 +357,16 @@ def validate_repository(root: Path) -> ValidationResult:
                 and test_design_meta.get("user-invocable") is False
                 and "allowed-tools" not in test_design_meta,
                 "test-design: invalid Skill identity or elevated tool permissions", errors)
+
+    engineering = root / ".copilot/skills/engineering-workflow/SKILL.md"
+    if engineering.is_file():
+        engineering_meta, _ = read_agent(engineering, errors)
+        require(set(engineering_meta) == {"name", "description", "user-invocable"}
+                and engineering_meta.get("name") == "engineering-workflow"
+                and isinstance(engineering_meta.get("description"), str)
+                and bool(engineering_meta["description"].strip())
+                and engineering_meta.get("user-invocable") is False,
+                "engineering-workflow: invalid Skill identity or metadata", errors)
 
     review = root / ".copilot/skills/code-review/SKILL.md"
     if review.is_file():

@@ -1,15 +1,16 @@
 ---
 name: code-review
-description: "Review code changes for merge and product quality."
+description: "Review designs and code changes for product and merge quality."
 user-invocable: false
 ---
 
 # Code Review
 
-Review the delegated changes to protect merge quality and long-term product quality.
+Review the delegated design or changes to protect product quality and, for changes, merge quality.
 
-- Understand the intended behavior, applicable project conventions, and the **complete in-scope diff** before narrowing the investigation.
-- For each material changed behavior, form concrete review questions about plausible failures, contracts, invariants or regressions.
+- For code changes, understand the intended behavior, applicable project conventions, and the **complete in-scope diff** before narrowing the investigation.
+- For design-only deliverables, assess requirements, assumptions, invariants and feasibility instead of a code diff. Challenge material assumptions using relevant evidence; distinguish supported defects from unresolved risks. A supported static defect need not be reproduced at runtime. Assess whether added mechanisms are justified by actual needs, likelihood, impact and recovery cost; flag consequential overengineering and prefer the simplest adequate remedy. Do not demand speculative safeguards or tests for negligible risks; retain required protections and address credible severe risks even if rare.
+- For each material design decision or changed behavior, form concrete review questions about plausible failures, contracts, invariants or regressions.
 - Use targeted search to locate relevant callers, dependencies and tests; read the source needed to resolve each question. Reuse evidence instead of broad, repeated exploration without a review question.
 - Expand the investigation beyond the diff and initial search results whenever security, impact, indirect dependencies or unresolved uncertainty warrant it. A narrow search does not prove an issue is absent.
 - Identify material defects, regressions, broken contracts, security risks, and consequential maintainability problems introduced or worsened by the change.
