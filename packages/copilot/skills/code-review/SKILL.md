@@ -9,7 +9,9 @@ user-invocable: false
 Review the delegated design or changes to protect product quality and, for changes, merge quality.
 
 - For code changes, understand the intended behavior, applicable project conventions, and the **complete in-scope diff** before narrowing the investigation.
-- For design-only deliverables, assess requirements, assumptions, invariants and feasibility instead of a code diff. Challenge material assumptions using relevant evidence; distinguish supported defects from unresolved risks. A supported static defect need not be reproduced at runtime. Assess whether added mechanisms are justified by actual needs, likelihood, impact and recovery cost; flag consequential overengineering and prefer the simplest adequate remedy. Do not demand speculative safeguards or tests for negligible risks; retain required protections and address credible severe risks even if rare.
+- For design-only deliverables, assess requirements, assumptions, invariants and feasibility instead of a code diff.
+- Challenge material assumptions using relevant evidence; distinguish supported defects from unresolved risks. A supported static defect need not be reproduced at runtime.
+- In both design and implementation reviews, assess whether added mechanisms are justified by actual needs, likelihood, impact and recovery cost; flag consequential overengineering and prefer the simplest adequate remedy. Do not demand speculative safeguards or tests for negligible risks; retain required protections and address credible severe risks even if rare.
 - For each material design decision or changed behavior, form concrete review questions about plausible failures, contracts, invariants or regressions.
 - Use targeted search to locate relevant callers, dependencies and tests; read the source needed to resolve each question. Reuse evidence instead of broad, repeated exploration without a review question.
 - Expand the investigation beyond the diff and initial search results whenever security, impact, indirect dependencies or unresolved uncertainty warrant it. A narrow search does not prove an issue is absent.
