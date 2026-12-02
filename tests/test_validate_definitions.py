@@ -428,5 +428,30 @@ class ValidatorMutationTests(unittest.TestCase):
                     path.write_text(content.replace("  'read_memories',", replacement, 1))
                     self.assert_invalid(repo, expected)
 
+    def test_engineering_workflow_must_be_preloaded(self):
+        for agent in ("Orchestrator", "Executor", "Reviewer"):
+            with self.subTest(agent=agent):
+                temp, repo = self.make_repo()
+                with temp:
+                    path = repo / ".copilot/agents" / (agent + ".agent.md")
+                    path.write_text(path.read_text().replace("  - engineering-workflow\n", "", 1))
+                    errors = validator.validate_repository(repo).errors
+                    self.assertTrue(any(error.startswith(agent + ":") and
+                                        "Skill" in error for error in errors), errors)
+
+    def test_engineering_workflow_cannot_grant_tools(self):
+        temp, repo = self.make_repo()
+        with temp:
+            path = repo / ".copilot/skills/engineering-workflow/SKILL.md"
+            path.write_text(path.read_text().replace("user-invocable: false",
+                                                    "user-invocable: false\nallowed-tools: [execute]", 1))
+            self.assert_invalid(repo, "engineering-workflow: invalid identity or elevated tool permissions")
+
+    def test_engineering_workflow_license_required(self):
+        temp, repo = self.make_repo()
+        with temp:
+            (repo / ".copilot/skills/engineering-workflow/references/LICENSE").unlink()
+            self.assert_invalid(repo, "missing required repository file: .copilot/skills/engineering-workflow/references/LICENSE")
+
 if __name__ == "__main__":
     unittest.main()
