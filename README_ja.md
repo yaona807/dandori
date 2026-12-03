@@ -10,9 +10,13 @@ GitHub Copilotハーネス専用のCustom Agentsによる、承認範囲内の�
 | --- | --- |
 | Orchestrator | TFR/TFC承認、Contract、委譲、並列競合、監査、完了判定 |
 | Executor | 調査、設計、コード変更、登録済みチェック、自己修正、承認済みUI/GitHub操作 |
-| Reviewer | 独立コードレビュー、必要時だけ登録済みのソース非変更テスト。編集・リモート書込みはしない |
+| Reviewer | 独立した設計・コードレビュー、必要時だけ登録済みのソース非変更テスト。編集・リモート書込みはしない |
 
 関連する調査・修正・テストは原則1つのExecutorへまとめて委譲します。独立した調査なら複数Executorの並列実行が可能です。競合する編集は直列化します。
+
+## 開発原則
+
+Executorは`engineering-workflow`を読み込み、証拠に基づく原因特定、データモデルの設計、必要十分な検証を行います。高度な要求をシンプルな構造で実現し、既存機構で対応できる軽微な問題に過剰な仕組みを追加しません。Reviewerも設計成果物と重大な過剰設計を評価します。これらの手法は承認済み権限・必須検証を変更しません。[PstackのMITライセンス・出典](.copilot/skills/engineering-workflow/PSTACK-NOTICE.md)。
 
 ## 承認と委譲
 
@@ -41,7 +45,7 @@ Agentの正本は`.copilot/agents`で、配布先の`packages/copilot/agents`は
 ## インストール・検証
 
 1. [CommandRunner](.copilot/skills/command-runner/references/README_ja.md)をユーザーレベルにインストールしAgent-scoped Hooksを有効化。
-2. packages/copilot/agents と packages/copilot/skills の生成成果物をCopilotの探索場所へコピー。
+2. `packages/copilot/agents` と `packages/copilot/skills` の生成成果物をCopilotの探索場所へコピー。Skillはディレクトリ全体（`engineering-workflow/PSTACK-NOTICE.md` を含む）を配置する。
 3. 旧Researcher.agent.md・Writer.agent.md・`target: vscode`のLocal専用定義を削除し、`target: github-copilot`の3 Agentだけを認識させる。
 4. Orchestratorの直接Workerツール使用拒否、各GitHub書込みのHost承認、Reviewerのターミナル実行を実機確認する。
 

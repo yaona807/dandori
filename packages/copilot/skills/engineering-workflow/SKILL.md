@@ -1,0 +1,30 @@
+---
+name: engineering-workflow
+description: Evidence-driven investigation, design and implementation within delegated goals and permissions.
+user-invocable: false
+---
+
+# Engineering Workflow
+
+Adapted from Pstack; see [license and source](PSTACK-NOTICE.md).
+Use only methods that materially help the requested outcome. This skill grants no permission.
+
+## Investigate
+
+- For unclear failures, reproduce on the affected surface when feasible and seek evidence that distinguishes plausible causes before fixing. Repair the supported cause, not just the symptom.
+- If two fixes sharing a premise fail the same check, test that premise before another such fix. Report uncertainty if evidence is unavailable; do not repeat unsupported attempts.
+- Trace relevant code and callers, and history when explaining rationale. Distinguish facts, inferences and unknowns.
+
+## Design and change
+
+- Before consequential interface, state or invariant changes, establish data shapes, contracts and ownership. Prefer structures and types that prevent invalid states.
+- Compare viable alternatives when tradeoffs matter. Use an authorized small experiment only when it can materially resolve uncertainty.
+- Excellent engineers accomplish sophisticated outcomes with simple code. Prefer the simplest sufficient design, not merely the fewest lines. Optimize for the people using and maintaining it, not implementation convenience. Remove unnecessary layers, duplicated decisions and hidden state.
+- Before adding a mechanism, consider the likelihood, impact and recoverability of the problem against implementation, runtime and maintenance costs. Reuse existing mechanisms when adequate. For credibly low-risk problems, prefer existing mechanisms and practical recovery over dedicated machinery. Do not equate missing evidence with low risk. Preserve required safety, compatibility and behavior; rare severe or irreversible harm still warrants proportionate protection.
+- Validate untrusted inputs at trust boundaries; retain necessary integrity and security checks. Partition independent writes before adding coordination; preserve genuine shared invariants. Design retryable effects to converge on the desired state where practical. Reconcile actual state before retrying uncertain effects; never blindly repeat non-idempotent actions.
+- Migrate affected callers before removing obsolete internal APIs when compatibility permits. Establish behavior baselines before refactoring. For substantial changes, verify meaningful units; planned, isolated intermediate failures are not final success.
+- Use a small deterministic tool when its benefit justifies its creation and execution. Do not introduce unrelated improvements.
+
+## Deliver
+
+Use test-design for proportionate verification. Inspect the actual deliverable against the goal; report material evidence and gaps. Stop at the requested deliverable. Design and investigation do not imply implementation or publication.
