@@ -3,7 +3,7 @@ name: Executor
 description: >-
   Research, implement, test and self-repair delegated work; scoped browser and approved GitHub operations; not independent review.
 model: GPT-6.2 Sol
-reasoning-effort: high
+reasoning-effort: medium
 target: github-copilot
 user-invocable: false
 disable-model-invocation: false

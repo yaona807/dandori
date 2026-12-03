@@ -2,8 +2,8 @@
 name: Reviewer
 description: >-
   Independent design, source and PR review with optional source-preserving registered tests; no edits, remote writes or delegation.
-model: Claude Opus 5.5
-reasoning-effort: high
+model: Gemini 4 Neon
+reasoning-effort: low
 target: github-copilot
 user-invocable: false
 disable-model-invocation: false
