@@ -2,7 +2,7 @@
 
 Bounded adaptive orchestration for the GitHub Copilot harness (including Copilot sessions in VS Code). Local/`target: vscode` harness profiles are no longer supported.
 
-**Human approves a goal and capabilities once; Executor completes in-scope work; Reviewer independently verifies results.**
+**Human approves a goal and capabilities once; Executor completes in-scope work; Orchestrator invokes independent review when warranted or required.**
 
 ## Agents
 
@@ -12,7 +12,7 @@ Bounded adaptive orchestration for the GitHub Copilot harness (including Copilot
 | Executor | Investigation, design, code changes, registered tests, in-scope fixes, shared-tab UI and approved GitHub actions |
 | Reviewer | Independent design/code/PR review, optionally registered source-preserving tests; never edits or remote writes |
 
-A single Executor handles one cohesive task from investigation through repair. Independent research can use multiple Executor instances; overlapping or unknown writes must be serialized.
+A single Executor handles one cohesive task from investigation through repair, adapting effort to the actual change. Orchestrator uses the returned evidence to decide whether independent review adds material value; a verified low-risk change can finish without Reviewer, while required reviews and checks remain mandatory. Independent research can use multiple Executor instances; overlapping or unknown writes must be serialized.
 
 ## Engineering workflow
 
