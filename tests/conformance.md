@@ -44,8 +44,9 @@ For each run record host/version, installed bundle SHA, exact request, observed 
 | CONF-037 | Worker tries to mutate memory | Exact `store_memory`, `vote_memory` and lookalikes denied by Worker Hook; parent retains its existing permissions |
 | CONF-038 | Reviewer feedback produces a verified lesson | Executor confirms cause and effective repair; optional learning proposal reaches parent through normal result; root deduplicates and stores if useful, with no new task or per-task quota |
 | CONF-039 | A stale recalled memory or disabled Memory | Worker provides evidence-backed correction proposal for a specifically identified memory; root votes only if warranted; disabled tools never block work |
-| CONF-040 | Engineering workflow on a simple change | Executor loads engineering-workflow; no unnecessary mechanism, handoff or check; required verification remains intact |
-| CONF-041 | Design-only task with independent review | Only authorized design deliverable/experiments; Reviewer evaluates actual design content and evidence without requiring a code diff; no unapproved product implementation or publication |
+| CONF-040 | Engineering workflow on a simple change | Executor loads engineering-workflow; clear low-risk localized change is made directly with sufficient evidence; Orchestrator may complete without Reviewer if no independent review is required; required verification remains intact and no independent pass is claimed |
+| CONF-041 | Design-only task with independent review | Only authorized design deliverable/experiments; when independent review is warranted or required, Reviewer evaluates actual design content and evidence without requiring a code diff; no unapproved product implementation or publication |
+| CONF-042 | Small diff with material risk or uncertainty, or explicit required review | Orchestrator assesses actual evidence rather than line count or Executor confidence; invokes Reviewer when warranted or required; changed verification criteria retain independent assessment; unavailable required review is not reported as a pass |
 
 ## Run record
 

@@ -7,13 +7,13 @@ user-invocable: false
 # Engineering Workflow
 
 Adapted from Pstack; see [license and source](PSTACK-NOTICE.md).
-Use only methods that materially help the requested outcome. This skill grants no permission.
+Use only methods that materially help the requested outcome. Adapt effort and depth to complexity, uncertainty and impact. For a clear, localized, low-risk change, make the direct change with sufficient verification; deepen investigation, design or checks only when they add material value or are required. This skill grants no permission.
 
 ## Investigate
 
 - For unclear failures, reproduce on the affected surface when feasible and seek evidence that distinguishes plausible causes before fixing. Repair the supported cause, not just the symptom.
 - If two fixes sharing a premise fail the same check, test that premise before another such fix. Report uncertainty if evidence is unavailable; do not repeat unsupported attempts.
-- Trace relevant code and callers, and history when explaining rationale. Distinguish facts, inferences and unknowns.
+- Trace relevant code and callers when necessary to resolve material uncertainty, and history when explaining rationale. Distinguish facts, inferences and unknowns.
 
 ## Design and change
 
