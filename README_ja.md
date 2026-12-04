@@ -18,6 +18,8 @@ GitHub Copilotハーネス専用のCustom Agentsによる、承認範囲内の�
 
 Executorは`engineering-workflow`を読み込み、証拠に基づく原因特定、データモデルの設計、必要十分な検証を行います。高度な要求をシンプルな構造で実現し、既存機構で対応できる軽微な問題に過剰な仕組みを追加しません。Reviewerも設計成果物と重大な過剰設計を評価します。これらの手法は承認済み権限・必須検証を変更しません。[PstackのMITライセンス・出典](.copilot/skills/engineering-workflow/PSTACK-NOTICE.md)。
 
+ExecutorとReviewerはDANDORI独自の[コード品質の10原則](.copilot/skills/engineering-workflow/principles/README.md)を共有し、実装・レビュー時に索引と関連する詳細を参照します。
+
 ## 承認と委譲
 
 最初のTask Flow Review（TFR）で、Goal・完了条件・Capability・リソース境界・累積Effect・除外・検証を提示し、人間が明示承認します。承認トークンに添付ファイルがあっても、添付物はデータであって追加権限ではありません。

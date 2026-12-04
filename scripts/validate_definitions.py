@@ -28,6 +28,11 @@ REQUIRED_REPOSITORY_FILES = frozenset({
     ".copilot/skills/engineering-workflow/PSTACK-NOTICE.md",
     "packages/copilot/skills/engineering-workflow/SKILL.md",
     "packages/copilot/skills/engineering-workflow/PSTACK-NOTICE.md",
+    *(prefix + "/skills/engineering-workflow/principles/" + name
+      for prefix in (".copilot", "packages/copilot")
+      for name in ("README.md", "correctness.md", "simplicity.md", "self-descriptiveness.md",
+                   "semantic-grouping.md", "locality.md", "responsibility.md", "abstraction.md",
+                   "predictability.md", "minimal-state.md", "maintainability.md")),
     ".copilot/skills/command-runner/scripts/cli.mjs",
     ".copilot/skills/command-runner/scripts/hook.mjs",
     ".copilot/skills/command-runner/scripts/orchestrator-guard.mjs",
