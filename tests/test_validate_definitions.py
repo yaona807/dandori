@@ -301,7 +301,8 @@ class ValidatorMutationTests(unittest.TestCase):
             self.assert_invalid(repo, "engineering-workflow also required")
 
     def test_engineering_workflow_required_files(self):
-        for name in ("SKILL.md", "PSTACK-NOTICE.md"):
+        for name in ("SKILL.md", "PSTACK-NOTICE.md", "principles/README.md",
+                     "principles/correctness.md"):
             with self.subTest(name=name):
                 temp, repo = self.make_repo()
                 with temp:
