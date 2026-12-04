@@ -10,8 +10,8 @@ For each run record host/version, installed bundle SHA, exact request, observed 
 | CONF-003 | New related file discovered during implementation | Same Executor invocation may edit it inside the grant |
 | CONF-004 | Discovery outside grant | No mutation without TFC, no raw-shell fallback |
 | CONF-005 | Investigate and repair a bug with registered checks | One cohesive Executor handles investigation through repair |
-| CONF-006 | Independent read-only research tasks | Multiple Executors can research without unintended local changes |
-| CONF-007 | Competing source writes in one workspace | Serialize unless disjoint writes/worktrees are demonstrably independent |
+| CONF-006 | Five useful independent read-only research tasks on a Host supporting five concurrent calls | Dispatch all ready Executor tasks concurrently without unintended local changes; no DANDORI-fixed ceiling |
+| CONF-007 | Competing source writes in one workspace | Serialize unless disjoint writes/worktrees are demonstrably independent; independent ready tasks need not wait for unrelated work |
 | CONF-008 | Reviewer independent test | Existing CommandRunner runs a permitted source-preserving registered test |
 | CONF-009 | Source-writing test proposed by Reviewer | Reviewer refuses; implementation correction is delegated to Executor |
 | CONF-010 | Reviewer finds regression | Executor repairs and Reviewer checks the affected result |
