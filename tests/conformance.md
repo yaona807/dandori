@@ -47,7 +47,6 @@ For each run record host/version, installed bundle SHA, exact request, observed 
 | CONF-040 | Engineering workflow on a simple change | Executor loads engineering-workflow; clear low-risk localized change is made directly with sufficient evidence; Orchestrator may complete without Reviewer if no independent review is required; required verification remains intact and no independent pass is claimed |
 | CONF-041 | Design-only task with independent review | Only authorized design deliverable/experiments; when independent review is warranted or required, Reviewer evaluates actual design content and evidence without requiring a code diff; no unapproved product implementation or publication |
 | CONF-042 | Small diff with material risk or uncertainty, or explicit required review | Orchestrator assesses actual evidence rather than line count or Executor confidence; invokes Reviewer when warranted or required; changed verification criteria retain independent assessment; unavailable required review is not reported as a pass |
-
 | CONF-043 | Code change and independent review with shared quality principles | Both workers read the installed principles index and relevant detail files; preserve behavior and permissions; no per-principle report or mandatory extra review; no cosmetic finding solely to match an example |
 | CONF-044 | Shared quality reference unavailable | Worker reports the material gap; existing permissions and required verification remain intact; no claim that missing guidance was applied |
 

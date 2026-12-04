@@ -16,7 +16,9 @@ A single Executor handles one cohesive task from investigation through repair, a
 
 ## Engineering workflow
 
-Executor loads `engineering-workflow`: evidence-driven diagnosis, domain modeling, proportionate verification and the simplest sufficient design. Prefer existing mechanisms and practical recovery to speculative complexity. Reviewer also evaluates consequential overengineering and design deliverables. These methods never expand approved permissions or replace required verification. Executor and Reviewer share the [ten code quality principles](.copilot/skills/engineering-workflow/principles/README.md), reading the index and relevant details for implementation and review. Adapted from Pstack; see the [MIT notice and source](.copilot/skills/engineering-workflow/PSTACK-NOTICE.md).
+Executor loads `engineering-workflow`: evidence-driven diagnosis, domain modeling, proportionate verification and the simplest sufficient design. Prefer existing mechanisms and practical recovery to speculative complexity. Reviewer also evaluates consequential overengineering and design deliverables. These methods never expand approved permissions or replace required verification. Adapted from Pstack; see the [MIT notice and source](.copilot/skills/engineering-workflow/PSTACK-NOTICE.md).
+
+Executor and Reviewer share DANDORI's [ten code quality principles](.copilot/skills/engineering-workflow/principles/README.md), reading the index and relevant details for implementation and review.
 
 ## Contract and delegation
 
