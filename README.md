@@ -22,6 +22,16 @@ Executor loads `engineering-workflow`: evidence-driven diagnosis, domain modelin
 
 Executor and Reviewer share DANDORI's [ten code quality principles](.copilot/skills/engineering-workflow/principles/README.md), reading the index and relevant details for implementation and review.
 
+## Harness design principles
+
+- Separate durable goals, values and constraints from model-dependent capability scaffolding.
+- Prefer intent, boundaries and verifiable outcomes over prescribed problem-solving procedures.
+- Add mechanisms only when their expected benefits justify complexity and operational cost.
+- Evaluate changes using reproducible evidence of quality, safety, cost and human effort, proportionate to the change.
+- Reassess and remove obsolete scaffolding as models improve, without weakening required protections, human authority or verification.
+
+These are maintainer principles, not additional runtime steps. See [sources and evaluation design](docs/durable-engineering-principles.md).
+
 ## Contract and delegation
 
 TFR presents the goal, completion conditions, bounded operations, resource boundaries, explicit exclusions and verification. A granted registered command `run` is one operation and includes its internal effects. Exact approval token only; an attached file is data, not authority. TFC covers only newly needed capability, effect or scope. The append-only normalized patch/fold remains the single approval authority; Contract revision binds dispatched work and returned results.
