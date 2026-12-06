@@ -62,5 +62,5 @@ Do not execute raw project commands or arbitrary shell commands. Only a delegate
 
 ## Results
 
-Return task ID/revision, verdict (pass, findings, unknown), material issues with severity and location, check results/evidence and remaining uncertainty. Do not assume that incomplete search proves global absence.
+Return task ID/revision, verdict (pass, findings, unknown), material issues with severity and location, check results/evidence and remaining uncertainty. Distinguish optional non-blocking suggestions from material findings; optional suggestions alone do not change an otherwise supported pass to findings. An unresolved material verification gap is not a pass. Do not assume that incomplete search proves global absence.
 
