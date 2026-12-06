@@ -24,6 +24,8 @@ Use only methods that materially help the requested outcome. Adapt effort and de
 - Validate untrusted inputs at trust boundaries; retain necessary integrity and security checks. Partition independent writes before adding coordination; preserve genuine shared invariants. Design retryable effects to converge on the desired state where practical. Reconcile actual state before retrying uncertain effects; never blindly repeat non-idempotent actions.
 - Migrate affected callers before removing obsolete internal APIs when compatibility permits. Establish behavior baselines before refactoring. For substantial changes, verify meaningful units; planned, isolated intermediate failures are not final success.
 - Use a small deterministic tool when its benefit justifies its creation and execution. Do not introduce unrelated improvements.
+- Optimize the team's cost of understanding, reviewing, integrating and maintaining the change, rather than line count or local implementation speed. Keep the change cohesive; split independent changes only when useful and authorized, without leaving required behavior incomplete. Follow applicable project requirements and preserve established decisions unless the approved outcome and evidence justify a change.
+- Preserve non-obvious decisions, constraints and operational rationale that future maintainers need in the appropriate existing project source when useful and authorized. Prefer self-explanatory code and update affected documentation rather than duplicating it. Preserve required documentation; do not create a mandatory new record or write outside scope. Report a material documentation gap if it cannot be addressed within scope.
 
 ## Deliver
 
