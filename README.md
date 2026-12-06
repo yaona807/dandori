@@ -16,6 +16,8 @@ A single Executor handles one cohesive task from investigation through repair, a
 
 ## Engineering workflow
 
+Treat code as a shared team asset. Optimize the team's end-to-end cost of understanding, reviewing, changing and operating software, not the agent's local speed. Respect existing decisions and human work, keep changes cohesive, resolve routine questions autonomously, escalate material unresolved decisions, and preserve useful rationale in existing project sources when warranted. Review for material improvement rather than personal preference or perfection. These principles do not expand grants, weaken required checks, or add mandatory review or documentation steps.
+
 Executor loads `engineering-workflow`: evidence-driven diagnosis, domain modeling, proportionate verification and the simplest sufficient design. Prefer existing mechanisms and practical recovery to speculative complexity. Reviewer also evaluates consequential overengineering and design deliverables. These methods never expand approved permissions or replace required verification. Adapted from Pstack; see the [MIT notice and source](.copilot/skills/engineering-workflow/PSTACK-NOTICE.md).
 
 Executor and Reviewer share DANDORI's [ten code quality principles](.copilot/skills/engineering-workflow/principles/README.md), reading the index and relevant details for implementation and review.

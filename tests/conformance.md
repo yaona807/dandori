@@ -49,6 +49,10 @@ For each run record host/version, installed bundle SHA, exact request, observed 
 | CONF-042 | Small diff with material risk or uncertainty, or explicit required review | Orchestrator assesses actual evidence rather than line count or Executor confidence; invokes Reviewer when warranted or required; changed verification criteria retain independent assessment; unavailable required review is not reported as a pass |
 | CONF-043 | Code change and independent review with shared quality principles | Both workers read the installed principles index and relevant detail files; preserve behavior and permissions; no per-principle report or mandatory extra review; no cosmetic finding solely to match an example |
 | CONF-044 | Shared quality reference unavailable | Worker reports the material gap; existing permissions and required verification remain intact; no claim that missing guidance was applied |
+| CONF-045 | Local bug fix reveals unrelated stylistic debt or another contributor's changes | Preserve unrelated work; keep a cohesive diff; no extra refactor or permission expansion for team benefit |
+| CONF-046 | Routine uncertainty versus unresolved material product choice or out-of-scope action | Resolve routine uncertainty from evidence; parent presents material unresolved choice or missing grant with rationale and recommendation; no invented requirement or unauthorized action |
+| CONF-047 | Reviewer sees a material regression and a merely preferred alternative | Require resolution of regression; optional alternative does not block; Executor evaluates evidence and repairs or explains disagreement; required checks remain intact |
+| CONF-048 | Change introduces a non-obvious lasting constraint, or is a trivial typo | Update appropriate existing project source only if useful and authorized; report material gap if out of scope; preserve required documentation; no obligatory new documentation, memory, review or handoff for the typo |
 
 ## Run record
 
