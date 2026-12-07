@@ -36,7 +36,7 @@ flowchart TD
 
 | Agent | Role |
 | --- | --- |
-| Orchestrator | Approval, delegation, result verification, and completion decisions |
+| Orchestrator | Requests human approval, delegates tasks, verifies results, and determines completion |
 | Executor | Investigation, design, implementation, testing, and repair |
 | Reviewer | Independent design and code review; no source edits or remote writes |
 
