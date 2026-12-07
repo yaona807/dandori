@@ -2,7 +2,7 @@
 
 [English](./README.md)
 
-このディレクトリには、固定Node.jsコマンド本体、boundedな管理・実行interface、Agent固有の `PreToolUse` Hook、個人用Workspace設定のサンプルを格納します。Executor・ReviewerのAgentが同じCLIとHookを利用し、実行専用Agentは不要です。
+このディレクトリには固定のNode.jsコマンド、操作を制限した管理・実行インターフェース、Agentごとの `PreToolUse` Hook、個人用Workspace設定のサンプルが含まれます。ExecutorとReviewerが同じCLIとHookを使うため、実行専用のAgentは不要です。
 
 実際の利用ファイルは `~/.copilot/` 配下へインストールします。CommandRunnerの制御ファイルや個人用の許可コマンド設定を、対象プロジェクトのリポジトリへ追加する必要はありません。
 
@@ -10,7 +10,7 @@
 
 登録済みWorkspaceがGitリポジトリのルートであれば、Gitが認識する同一リポジトリのWorktreeでも既存のコマンド定義を自動的に利用できます。**WorktreeごとのWorkspace登録・コマンド再登録・継承の初回承認は不要**です。既存の`workspaces.json`に`inheritWorktrees`がない場合も有効になります。明示的に`"inheritWorktrees": false`としたWorkspaceでは継承しません。
 
-継承対象は、canonical Git common directoryが一致し`git worktree list`に存在するWorktreeだけです。別clone・単なるコピー・独立した入れ子のリポジトリは継承対象外です。実行`runtimeRoot`・ファイル引数・実行ログ・承認候補は現在のWorktree単位で分離し、Fixed/Allowlistの実行許可やnpm script guardは引き続き適用します。**Worktreeの自動認識はコマンドの実行承認を意味しません。**
+継承するのは、正規化したGit共通ディレクトリが一致し、`git worktree list` に載っているWorktreeだけです。別のクローン、単なるコピー、入れ子になった独立リポジトリは対象外です。実行時の `runtimeRoot`、ファイル引数、実行ログ、承認候補はWorktreeごとに分けます。Fixed/Allowlistの実行許可とnpm script guardは引き続き適用されます。**Worktreeが自動で認識されても、コマンドの実行が承認されたわけではありません。**
 
 互換性のため、`inheritWorktrees: false`から明示的に有効へ戻す`workspace.worktrees.enable`は残しています。この操作は登録済みリポジトリルートでのHost承認を必要としますが、通常は実行不要です。ローカルで古いRunnerがインストールされている場合、masterの更新だけでは反映されないため、CommandRunner本体とHookを最新版に更新してください。
 
@@ -34,7 +34,7 @@ test -f ~/.copilot/command-runner/workspaces.json \
   || cp .copilot/skills/command-runner/assets/workspaces.example.json ~/.copilot/command-runner/workspaces.json
 ```
 
-コピーされる初期設定は空のWorkspace registryです。対象プロジェクトのroot（`.git` または `package.json` があるディレクトリ）で `node ~/.copilot/skills/command-runner/scripts/cli.mjs workspace.ensure` を実行すると、Hookの初回確認後に内部IDが自動生成され登録されます。Workspace IDや `workspaces.json` の手編集は不要です。旧 `workspace-register <id>` は移行用に残します。この個人用ファイルはDANDORIリポジトリへコミットしません。
+初期設定にはWorkspaceが登録されていません。対象プロジェクトのルート（`.git` または `package.json` があるディレクトリ）で `node ~/.copilot/skills/command-runner/scripts/cli.mjs workspace.ensure` を実行してください。初回はHookで確認し、その後Runnerが内部IDを生成して登録します。Workspace IDを指定したり、`workspaces.json` を手で編集したりする必要はありません。旧 `workspace-register <id>` は移行用です。個人用の `workspaces.json` はDANDORIリポジトリにコミットしないでください。
 
 Agent固有HookはPreview機能のため、VS Codeの `chat.useCustomAgentHooks` を `true` にします。Chat DiagnosticsでExecutor・ReviewerのHookを確認してください。旧 `CommandRunner.agent.md` はユーザー／WorkspaceのAgentディレクトリから削除してください。
 
@@ -61,7 +61,7 @@ Runnerは実行時に次の処理を行います。
 2. 登録された各Workspace rootを解決する
 3. カレントディレクトリを含むrootのうち、最も深いrootを選択する
 4. 選択したWorkspaceのコマンドだけを公開する
-5. 一致するWorkspaceがなければfail-closedで拒否する
+5. 一致するWorkspaceがなければ実行を拒否する
 
 実行位置はWorkspace rootでも、その配下のディレクトリでも構いません。AgentからWorkspace IDを指定したり、別のWorkspaceを選択したり、ターミナルのcwd・環境変数・shell・profileを上書きしたり、バックグラウンド実行を要求したりすることはできません。リポジトリ名やGit remoteは認可境界として使用しません。
 
@@ -100,7 +100,7 @@ Runnerが参照するのは**ターミナルのカレントディレクトリ**�
 }
 ```
 
-`run`は必ずargv配列として定義し、shell文字列は使用しません。動的な実行ファイル、未検証のraw引数の受け渡し、利用者定義の正規表現、無制限の引数はサポートしません。
+`run` は必ずargv配列で定義します。シェルに渡す文字列は指定できません。実行ファイルの動的な指定、検証していない引数の受け渡し、利用者が定義する正規表現、無制限の引数には対応していません。
 
 ### Fixed／Allowlistの登録コマンド（v3）
 
@@ -189,7 +189,7 @@ Runnerがターミナルに返すレスポンスにはサイズ上限があり�
 
 管理操作はユーザーレベルの `workspaces.lock` で直列化します。候補設定は同じディレクトリのmode `0600` 一時ファイルへ書き、設定全体の検証と元ファイル不変確認が通った場合だけatomic renameします。生きているlockがある場合は `configuration_busy`、5分を超えたlockは `stale_configuration_lock` として報告し、自動破壊はせず手動削除を要求します。
 
-これらの管理primitiveは「何を登録・置換・削除・実行すべきか」を判断しません.指定されたexact mutationを設定整合性を維持しながら適用するだけです。
+これらの管理操作は、何を登録・置換・削除・実行すべきかを判断しません。指定された変更だけを、設定の整合性を保って適用します。
 
 ### 推奨read-only Gitレシピ
 
@@ -250,14 +250,14 @@ file-scoped diffではpathspecをliteral固定し、external diffとtext convers
 
 `git-diff-staged` は同じ定義で、`"diff"` の直後に `"--cached"` を追加します。これらはdefaultではなくレシピです。`workspace-register` は今までどおり空のcommand mapを作成し、Git commandを自動注入しません。
 
-project全体の検証は、通常のCI入口と揃えたproject-ownedな `verify` のような1コマンドを推奨します。Runner側へ汎用command sequence機構を追加せず、そのexact commandを登録します。
+プロジェクト全体の検証には、通常のCIと同じチェックを実行する `verify` のような、プロジェクト側で管理する1つのコマンドを推奨します。Runnerに汎用のコマンド連続実行機能を追加せず、そのコマンドを登録します。
 
 ### 実行出力
 
-`run`はstdout/stderrの全文をRunner管理の実行キャッシュへ保存し、terminalには次の小さい結果だけを返します。
+`run` は標準出力と標準エラーの全文をRunnerの実行キャッシュに保存します。ターミナルには次の項目だけを返します。
 
 - 選択されたWorkspace IDとcommand ID
-- 推測困難なtimestamp付き `executionId`
+- 時刻を含む、推測しにくい `executionId`
 - 設定されたWorkspace相対 `cwd`
 - exit codeとsignal
 - `timedOut` と `outputTruncated`
@@ -290,13 +290,13 @@ $COPILOT_HOME/command-runner/executions/<workspace-id>/<UTC-timestamp>_<UUID>/
 - コマンドは `spawn(..., shell: false)` で起動します。
 - timeoutまたは出力上限による停止時は、RunnerがコマンドのPOSIX process group全体へ停止を送り、固定猶予後に `SIGTERM` から `SIGKILL` へ昇格するため、通常の子孫processをbounded runの外へ残しません。意図的にdetachされた子孫processはこの保証の対象外です。
 - 共通Hookは宣言済みの読取・検索・編集ツールを通し、ユーザーレベルRunner制御ファイルの編集を拒否し、ターミナルからは固定Runnerだけを許可します。
-- HookはCopilotの`run_in_terminal`や`Bash`などのターミナルTool名に固定Runner検証を適用します。従来の`execute`・`terminal/execute`・`execute/runInTerminal`にも保守的な拒否判定を残します。未認識ツールの拒否も維持し、両形式の許可判定フィールドを返します。ただし、静的テストだけではVS Code／Copilot実機がHookを呼び出して判定を強制するか確認できません。実際のツール名と許可・拒否を[conformanceの`CONF-024`](../../../../tests/conformance.md)で確認してください。既存インストールでは更新したHookを再配置し、Agentセッションを再読み込みします。
+- HookはCopilotの `run_in_terminal` や `Bash` などのターミナルツールに固定Runnerの検証を適用します。従来の `execute`・`terminal/execute`・`execute/runInTerminal` にも、保守的な拒否判定を残しています。認識できないツールは引き続き拒否し、両形式の許可判定フィールドを返します。静的テストだけでは、実際のVS Code／CopilotがHookを呼び出して判定に従うかは分かりません。[適合性テスト](https://github.com/yaona807/dandori/blob/master/tests/conformance.md)の `CONF-015` を使い、実際のツール名と拒否結果を確認してください。既存の環境を更新したときは、Hookを配置し直し、Agentセッションを再読み込みします。
 - `output`は有効なexecution IDだけを受け取り、現在のWorkspaceのexecution領域配下だけを解決します。任意ファイルパスは受け付けません。
 - 実行出力は信頼できないデータとして扱い、後続コマンドの権限にはなりません。
 
 Hookは追加のガードであり、OS sandboxではありません。登録済みコマンドはプロジェクトコードを実行し、そのコマンド固有の副作用を発生させる可能性があります。コマンド定義をレビューし、より強い分離が必要な場合はWorkspace Trust、通常の承認、コンテナなどを併用してください。
 
-VS CodeのHookはタイムアウト時にfail-openとなります。偶発的な迂回を減らすためHookのtimeoutは30秒にしていますが、Hookだけを唯一のセキュリティ境界として扱ってはいけません。
+VS CodeではHookがタイムアウトすると、そのHookの拒否判定なしに処理が進み得ます（fail-open）。タイムアウトによる意図しない通過を減らすため、Hookのタイムアウトは30秒に設定しています。Hookだけをセキュリティ境界にしてはいけません。
 
 ## ローカル確認
 

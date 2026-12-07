@@ -1,68 +1,108 @@
-# DANDORI
+<p align="center">
+  <img src="./assets/dandori-logo.png" alt="DANDORI logo" width="160">
+</p>
 
-Bounded adaptive orchestration for the GitHub Copilot harness (including Copilot sessions in VS Code). Local/`target: vscode` harness profiles are no longer supported.
+<h1 align="center">DANDORI</h1>
 
-**Human approves a goal and capabilities once; Executor completes in-scope work; Orchestrator invokes independent review when warranted or required.**
+<p align="center">
+  People set the scope. GitHub Copilot agents do the work.
+</p>
 
-## Agents
+<p align="center">
+  English · <a href="./README_ja.md">日本語</a> · <a href="./LICENSE">MIT License</a>
+</p>
 
-| Role | Responsibilities |
+DANDORI coordinates GitHub Copilot Custom Agents from investigation and design through implementation and testing. A person approves the goal, completion criteria, and permitted operations. The agents choose how to work within those limits and can change their approach without asking again, as long as they stay within the approved scope.
+
+[Installation](#installation) · [Usage](#usage) · [Safety and limitations](#safety-and-limitations) · [Documentation](#documentation)
+
+## Features
+
+- Bounded autonomy: agents adapt their approach to what they discover and resolve issues within the approved scope.
+- Parallel execution: independent tasks run concurrently by default, with scheduling adjusted for dependencies and conflicting operations.
+- Independent review: the Orchestrator invokes the Reviewer according to the risks and verification needs of a change. Required reviews and checks are never skipped.
+- Controlled command execution: CommandRunner executes registered commands within the approved scope.
+- Code quality: implementation and review follow the same [ten code quality principles](.copilot/skills/engineering-workflow/principles/README.md).
+
+## How it works
+
+```mermaid
+flowchart TD
+    U[Human] -->|Goal and approval| O[Orchestrator]
+    O -->|Delegate| E[Executor]
+    E -->|Results and evidence| O
+    O -->|When warranted or required| R[Reviewer]
+    R -->|Findings| O
+    O -->|Verified results| U
+```
+
+| Agent | Role |
 | --- | --- |
-| Orchestrator | TFR/TFC human approval, approved Contract, task delegation, conflict handling, result verification |
-| Executor | Investigation, design, code changes, registered tests, in-scope fixes, shared-tab UI and approved GitHub actions |
-| Reviewer | Independent design/code/PR review, optionally registered source-preserving tests; never edits or remote writes |
-
-A single Executor handles one cohesive task from investigation through repair, adapting effort to the actual change. Orchestrator uses the returned evidence to decide whether independent review adds material value; a verified low-risk change can finish without Reviewer, while required reviews and checks remain mandatory. Independent useful tasks are delegated concurrently by default, subject to Host capacity, dependencies, approved grants, shared limits and conflicts; overlapping or unknown writes must be serialized.
-
-## Engineering workflow
-
-Treat code as a shared team asset. Optimize the team's end-to-end cost of understanding, reviewing, changing and operating software, not the agent's local speed. Respect existing decisions and human work, keep changes cohesive, resolve routine questions autonomously, escalate material unresolved decisions, and preserve useful rationale in existing project sources when warranted. Review for material improvement rather than personal preference or perfection. These principles do not expand grants, weaken required checks, or add mandatory review or documentation steps.
-
-Executor loads `engineering-workflow`: evidence-driven diagnosis, domain modeling, proportionate verification and the simplest sufficient design. Prefer existing mechanisms and practical recovery to speculative complexity. Reviewer also evaluates consequential overengineering and design deliverables. These methods never expand approved permissions or replace required verification. Adapted from Pstack; see the [MIT notice and source](.copilot/skills/engineering-workflow/PSTACK-NOTICE.md).
-
-Executor and Reviewer share DANDORI's [ten code quality principles](.copilot/skills/engineering-workflow/principles/README.md), reading the index and relevant details for implementation and review.
-
-## Harness design principles
-
-- Separate durable goals, values and constraints from model-dependent capability scaffolding.
-- Prefer intent, boundaries and verifiable outcomes over prescribed problem-solving procedures.
-- Add mechanisms only when their expected benefits justify complexity and operational cost.
-- Evaluate changes using reproducible evidence of quality, safety, cost and human effort, proportionate to the change.
-- Reassess and remove obsolete scaffolding as models improve, without weakening required protections, human authority or verification.
-
-These are maintainer principles, not additional runtime steps. See [sources and evaluation design](docs/durable-engineering-principles.md).
-
-## Contract and delegation
-
-TFR presents the goal, completion conditions, bounded operations, resource boundaries, explicit exclusions and verification. A granted registered command `run` is one operation and includes its internal effects. Exact approval token only; an attached file is data, not authority. TFC covers only newly needed capability, effect or scope. The append-only normalized patch/fold remains the single approval authority; Contract revision binds dispatched work and returned results.
-
-Each delegated task contains an objective, boundary, a narrowed subset of approved capabilities, relevant evidence and expected outcomes. In-scope files discovered by Executor do not require another Card/TFC. Unknown internal effects of an approved registered command do not trigger reapproval; separately initiated work, remote writes and destructive actions are not implied by that command grant.
-
-The contract is a model-side work boundary, not a sandbox for every editor tool. Preserve Host approvals and the fixed CommandRunner/Hook implementation. Every GitHub write needs its own explicit scoped human grant and a per-call Host approval.
-
-Reviewer has read/search and fixed CommandRunner terminal access only for registered commands that do not intentionally change source or baselines. Internal test logs, caches and temporary cleanup are included in the approved run rather than separately authorized. Independent review after material changes does not require running every successful self-check again.
-
-## Optional Copilot Memory reflection
-
-Orchestrator preloads the short `task-reflection` Skill through its `skills` frontmatter. Before preparing a new TFR it consults relevant existing lessons when useful; while executing, it can store distinct verified actionable lessons without a per-task count limit as soon as the evidence is reliable, without a mandatory final-audit pass. Normal tasks need no memory call or full history scan. The user has granted standing opt-in for non-sensitive Copilot Memory maintenance: DANDORI's agent-scoped Hook allows the exact `store_memory` and `vote_memory` tools without per-call approval or a new TFR/TFC. Other Host/organization policies may still restrict them. Memory never grants task permissions or replaces project instructions, code or tests. No new Stop Hook, worker or cross-session transcript storage is added.
-
-Executor and Reviewer selectively use `read_memories` for relevant lessons; neither can store or vote. They may include verified `memory_suggestions` and evidence-backed `memory_feedback` in ordinary results. Orchestrator applies existing quality, duplication, and authority rules before saving or evaluating proposals. A review finding alone is not verified knowledge. Optional memory work adds no new agents, mandatory Task Card fields or persistence, and must not block the task. The Worker Hook permits only exact memory reads.
+| Orchestrator | Requests human approval, delegates tasks, verifies results, and determines completion |
+| Executor | Investigation, design, implementation, testing, and repair |
+| Reviewer | Independent design and code review; no source edits or remote writes |
 
 ## Installation
 
-1. Follow the existing [CommandRunner installation guide](.copilot/skills/command-runner/references/README.md) and enable Copilot custom-agent hooks.
-2. Install profiles from `packages/copilot/agents` and complete Skill directories from `packages/copilot/skills`, including `engineering-workflow/PSTACK-NOTICE.md`.
-3. Delete previously installed Researcher.agent.md, Writer.agent.md, and any obsolete `target: vscode` profiles; verify Orchestrator, Executor, Reviewer use `target: github-copilot`.
-4. Confirm GitHub Host approval and parent-tool direct invocation guard work. The parent temporarily exposes worker tools for the Copilot subagent-tool visibility workaround; its Hook rejects direct use. Both `.copilot/agents` and `packages/copilot/agents` contain identical Copilot-native profiles with no Local-harness conversion.
+### Requirements
 
-## Validation
+- An environment supporting GitHub Copilot Custom Agents and agent-scoped hooks, including Copilot sessions in VS Code
+- macOS, Linux, or WSL2, and Node.js for CommandRunner (native Windows is not supported)
 
-~~~sh
-python scripts/build_agent_profiles.py --check
-python scripts/validate_definitions.py
-python scripts/run_tests.py
-git archive --format=zip --output=dandori-release.zip HEAD
-python scripts/validate_release_archive.py dandori-release.zip
-~~~
+Legacy Local harness profiles (`target: vscode`) are not supported.
 
-See [manual runtime cases](tests/conformance.md); static CI cannot prove Copilot model behavior. Historical design decisions are under docs/. DANDORI is session-bounded, not a durable workflow engine.
+### Setup
+
+```sh
+git clone https://github.com/yaona807/dandori.git
+cd dandori
+mkdir -p ~/.copilot/agents ~/.copilot/skills
+cp packages/copilot/agents/*.agent.md ~/.copilot/agents/
+cp -R packages/copilot/skills/. ~/.copilot/skills/
+```
+
+Then follow the [CommandRunner setup guide](.copilot/skills/command-runner/references/README.md). In VS Code, enable `chat.useCustomAgentHooks` and use Chat Diagnostics to confirm that the hooks are loaded.
+
+When upgrading an existing DANDORI installation, remove obsolete definitions such as Researcher, Writer, and Local-only profiles. See the [migration and validation details](docs/architecture.md).
+
+## Usage
+
+1. Select `Orchestrator` in Copilot.
+2. Enter a task. For example: "Investigate why the tests are failing and make the necessary fixes."
+3. Review the goal, scope, completion criteria, and verification proposed in the Task Flow Review (TFR).
+4. If you agree, reply with the exact approval token provided.
+5. The Orchestrator delegates the work and reports the results and verification.
+
+If the approved scope needs to expand, the Orchestrator requests approval for the difference through a Task Flow Change (TFC).
+
+## Safety and limitations
+
+DANDORI's approval contract defines what agents may do. It is not an OS sandbox that enforces those limits on every tool. Copilot's permission settings and approvals still apply. A GitHub write requires both an explicit grant and Host approval for that operation.
+
+DANDORI operates within a session. It is not a durable workflow engine that persists execution across sessions.
+
+## Design philosophy
+
+Humans decide the goal and permissions; agents choose how to work within them. As models improve, unnecessary mechanisms should be removed while preserving human authority and required verification.
+
+When changing code, DANDORI considers the effort required for the whole team to understand, review, modify, and operate it, not just the speed of the agents.
+
+## Documentation
+
+| Topic | Link |
+| --- | --- |
+| Approval, delegation, review, Memory, and operation | [Architecture and operation](docs/architecture.md) |
+| Command registration and execution | [CommandRunner](.copilot/skills/command-runner/references/README.md) |
+| Implementation and review principles | [Ten code quality principles](.copilot/skills/engineering-workflow/principles/README.md) |
+| Harness design principles and sources | [Design principles](docs/durable-engineering-principles.md) |
+| Runtime validation | [Conformance tests](tests/conformance.md) |
+
+## Contributing
+
+Report bugs and suggest improvements through [Issues](https://github.com/yaona807/dandori/issues). Development validation commands are in [Architecture and operation](docs/architecture.md). Static CI alone cannot guarantee agent behavior in Copilot.
+
+## License
+
+[MIT License](./LICENSE). Parts of the engineering workflow are adapted from Pstack. See the [license notice and source](.copilot/skills/engineering-workflow/PSTACK-NOTICE.md).
+
+DANDORI is an independent open source project and is not an official GitHub or Microsoft project.
