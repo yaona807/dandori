@@ -5,20 +5,22 @@
 <h1 align="center">DANDORI（段取り）</h1>
 
 <p align="center">
-  GitHub CopilotのAIエージェントを、承認した範囲内で自律的に動かす。
+  人間が範囲を決め、GitHub Copilotのエージェントが作業を進める。
 </p>
 
 <p align="center">
   <a href="./README.md">English</a> · 日本語 · <a href="./LICENSE">MIT License</a>
 </p>
 
-DANDORIは、GitHub Copilot Custom Agents向けのオーケストレーションハーネスです。人間が作業の目的、完了条件、許可する操作を承認すると、AIエージェントがその範囲内で調査、設計、実装、テストを進めます。作業方法が変わっても、承認済みの範囲を広げない限り再承認は必要ありません。
+DANDORIはGitHub Copilot Custom Agentsで調査から実装・テストまでを進めるための仕組みです。人間が作業の目的、完了条件、許可する操作を承認し、エージェントがその範囲内で作業方法を選びます。方法を変えても、承認された範囲を広げない限り、再承認は不要です。
+
+[インストール](#インストール) · [使い方](#使い方) · [安全性と制約](#安全性と制約) · [詳しいドキュメント](#ドキュメント)
 
 ## 主な機能
 
 - 承認範囲内の自律作業: エージェントが調査結果に応じて作業方法を変更し、範囲内の問題を修正します。
 - 並列実行: 独立した作業は原則として並行して進め、依存関係や操作の競合がある場合は順序を調整します。
-- 独立レビュー: 変更のリスクや必要な検証に応じてReviewerを起動します。必須のレビューや検証は省略しません。
+- 独立レビュー: Orchestratorは変更のリスクと検証の必要性に応じてReviewerに依頼します。必須のレビューや検証は省略しません。
 - コマンド実行の制御: CommandRunnerを通じて、登録済みのコマンドを承認された範囲内で実行します。
 - コード品質: 実装とレビューで共通の[コード品質の10原則](.copilot/skills/engineering-workflow/principles/README.md)を使います。
 
@@ -45,7 +47,7 @@ flowchart TD
 ### 動作環境
 
 - GitHub Copilot Custom AgentsとAgent-scoped Hooksを利用できる環境（VS Code上のCopilotセッションを含む）
-- macOS、Linux、WSL2とNode.js（CommandRunner用。ネイティブWindowsは非対応）
+- macOS、Linux、WSL2のいずれかと、CommandRunnerを動かすためのNode.js（ネイティブWindowsは非対応）
 
 旧Localハーネス（`target: vscode`）は非対応です。
 
@@ -59,7 +61,7 @@ cp packages/copilot/agents/*.agent.md ~/.copilot/agents/
 cp -R packages/copilot/skills/. ~/.copilot/skills/
 ```
 
-[CommandRunnerのセットアップ手順](.copilot/skills/command-runner/references/README_ja.md)に従って初期設定を済ませ、VS Codeの `chat.useCustomAgentHooks` を有効にしてください。Chat DiagnosticsでHookが読み込まれていることを確認します。
+続けて[CommandRunnerのセットアップ手順](.copilot/skills/command-runner/references/README_ja.md)に従って初期設定を済ませてください。VS Codeでは `chat.useCustomAgentHooks` を有効にし、Chat DiagnosticsでHookが読み込まれたことを確認します。
 
 既存のDANDORIを更新する場合は、旧Researcher、Writer、Local専用プロファイルなど、不要になった定義を取り除いてください。[移行と動作確認の詳細](docs/architecture_ja.md)も参照してください。
 
@@ -75,7 +77,7 @@ cp -R packages/copilot/skills/. ~/.copilot/skills/
 
 ## 安全性と制約
 
-DANDORIの承認はAIエージェントが従う作業上の制約です。すべてのツールを機械的に制限するOSサンドボックスではありません。Copilot側の権限設定や承認は引き続き必要で、GitHubへの書き込みには明示的な権限と操作ごとのHost承認が必要です。
+DANDORIの承認はエージェントに許可する作業の範囲を定めるもので、すべてのツールを機械的に制限するOSサンドボックスではありません。Copilot側の権限設定や承認は引き続き必要です。GitHubに書き込むには、明示的な権限と操作ごとのHost承認の両方が必要です。
 
 DANDORIはセッション内の作業を対象とします。セッションをまたいで処理を永続化するワークフローエンジンではありません。
 
@@ -83,7 +85,7 @@ DANDORIはセッション内の作業を対象とします。セッションを�
 
 人間が作業の目的と権限を決め、AIがその範囲内で作業方法を選びます。モデルの能力が向上したときは、不要になった仕組みを減らし、人間の権限と必要な検証は維持します。
 
-コードの変更では、AIの作業速度だけでなく、チーム全体がコードを理解、レビュー、変更、運用するための負担を重視します。
+コードを変更するときは、AIの作業速度だけでなく、チーム全体がコードを理解し、レビュー・変更・運用する負担を重視します。
 
 ## ドキュメント
 

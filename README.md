@@ -5,14 +5,16 @@
 <h1 align="center">DANDORI</h1>
 
 <p align="center">
-  Let GitHub Copilot agents work autonomously within human-approved boundaries.
+  People set the scope. GitHub Copilot agents do the work.
 </p>
 
 <p align="center">
   English · <a href="./README_ja.md">日本語</a> · <a href="./LICENSE">MIT License</a>
 </p>
 
-DANDORI is an orchestration harness for GitHub Copilot Custom Agents. Once a human approves the goal, completion criteria, and permitted operations, agents investigate, design, implement, and test within those boundaries. They can adapt their approach without further approval as long as the approved scope does not expand.
+DANDORI coordinates GitHub Copilot Custom Agents from investigation and design through implementation and testing. A person approves the goal, completion criteria, and permitted operations. The agents choose how to work within those limits and can change their approach without asking again, as long as they stay within the approved scope.
+
+[Installation](#installation) · [Usage](#usage) · [Safety and limitations](#safety-and-limitations) · [Documentation](#documentation)
 
 ## Features
 
@@ -59,7 +61,7 @@ cp packages/copilot/agents/*.agent.md ~/.copilot/agents/
 cp -R packages/copilot/skills/. ~/.copilot/skills/
 ```
 
-Complete the initial configuration using the [CommandRunner setup guide](.copilot/skills/command-runner/references/README.md), enable `chat.useCustomAgentHooks` in VS Code, and confirm that the hooks are loaded in Chat Diagnostics.
+Then follow the [CommandRunner setup guide](.copilot/skills/command-runner/references/README.md). In VS Code, enable `chat.useCustomAgentHooks` and use Chat Diagnostics to confirm that the hooks are loaded.
 
 When upgrading an existing DANDORI installation, remove obsolete definitions such as Researcher, Writer, and Local-only profiles. See the [migration and validation details](docs/architecture.md).
 
@@ -75,7 +77,7 @@ If the approved scope needs to expand, the Orchestrator requests approval for th
 
 ## Safety and limitations
 
-DANDORI's approval contract constrains how the agents are instructed to work. It is not an OS sandbox that mechanically restricts every tool. Copilot's permission settings and approvals still apply, and every GitHub write requires an explicit grant and per-call Host approval.
+DANDORI's approval contract defines what agents may do. It is not an OS sandbox that enforces those limits on every tool. Copilot's permission settings and approvals still apply. A GitHub write requires both an explicit grant and Host approval for that operation.
 
 DANDORI operates within a session. It is not a durable workflow engine that persists execution across sessions.
 

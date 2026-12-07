@@ -2,7 +2,7 @@
 
 [日本語](./README_ja.md)
 
-This directory contains the fixed Node.js runner, its bounded management/execution interface, its agent-scoped `PreToolUse` hook, and the example personal workspace configuration. Executor and Reviewer share this CLI and its Hook; no dedicated execution agent is required.
+This directory contains the fixed Node.js runner, its restricted management and execution interface, the agent-scoped `PreToolUse` hook, and an example personal workspace configuration. The Executor and Reviewer share the CLI and hook, so no separate agent is needed to run commands.
 
 The installed files live under `~/.copilot/`. No CommandRunner control files or personal command allowlists need to be added to a project repository.
 
@@ -10,7 +10,7 @@ The installed files live under `~/.copilot/`. No CommandRunner control files or 
 
 Once a Git repository root is registered as a Workspace, its registered commands are automatically available in **all Git-verified linked worktrees**. No additional worktree registration, command registration, or inheritance approval is needed. An omitted `inheritWorktrees` setting is equivalent to `true`; set `"inheritWorktrees": false` in an existing Workspace entry to opt out.
 
-A linked worktree must have the same canonical Git common directory and appear in Git's official worktree list. Independent clones, copies, and nested unrelated repositories do not inherit registration. Registered Fixed/Allowlist definitions are shared, but the command's cwd, path validation, execution output, and approval proposals remain scoped to the **current worktree**. Existing package-script guards remain in force. This does **not** grant execution permission or provide an OS sandbox.
+A linked worktree inherits the commands only if its canonical Git common directory matches and it appears in `git worktree list`. Separate clones, copies, and independent nested repositories do not inherit them. The runtime root (`runtimeRoot`), file arguments, execution logs, and approval proposals remain scoped to the current worktree. Fixed/Allowlist permissions and the npm script guard still apply. **Recognizing a worktree does not grant permission to run commands.** It does not create an OS sandbox.
 
 The legacy `workspace.worktrees.enable` operation remains available to re-enable inheritance after an explicit `inheritWorktrees: false` opt-out; it is otherwise unnecessary and still requires Host review at the exact registered repository root. Existing local installations must be refreshed separately; updating the Git repository does not replace installed `~/.copilot/skills/command-runner` files.
 
@@ -34,7 +34,7 @@ test -f ~/.copilot/command-runner/workspaces.json \
   || cp .copilot/skills/command-runner/assets/workspaces.example.json ~/.copilot/command-runner/workspaces.json
 ```
 
-The initial configuration starts with an empty workspace registry. Run `node ~/.copilot/skills/command-runner/scripts/cli.mjs workspace.ensure` from the exact project root (containing `.git` or `package.json`) to auto-register the workspace after the hook's first-use confirmation. The runner chooses an internal ID and canonical root; no manual `workspaces.json` edit or workspace ID is required. Legacy manual `workspace-register <id>` remains available for migration. This personal file is not part of the DANDORI repository.
+The initial configuration contains no registered workspaces. From the project root (the directory containing `.git` or `package.json`), run `node ~/.copilot/skills/command-runner/scripts/cli.mjs workspace.ensure`. After the hook's first-use confirmation, the runner generates an internal ID and registers the canonical root. You do not need to supply an ID or edit `workspaces.json` by hand. The old `workspace-register <id>` remains available for migration. Do not commit your personal `workspaces.json` to the DANDORI repository.
 
 Set `chat.useCustomAgentHooks` to `true` in VS Code because agent-scoped hooks are a preview feature. Confirm in Chat Diagnostics that both Executor and Reviewer load their hooks. Remove any previously installed `CommandRunner.agent.md` from user/workspace agent directories.
 
@@ -191,7 +191,7 @@ Argument kinds are `flag`, `option`, and `positional`. Non-flag arguments carry 
 
 Management operations serialize through a user-level `workspaces.lock`. A candidate is written to a mode-`0600` temporary file in the same directory and atomically renamed over `workspaces.json` only after full validation and a final unchanged-source check. A live lock fails with `configuration_busy`. A lock older than five minutes is reported as `stale_configuration_lock` and must be removed manually rather than being broken automatically.
 
-These management primitives do not decide whether a command should be registered, replaced, removed, or subsequently executed. They only apply an exact requested mutation while preserving configuration integrity.
+These management operations do not decide what to register, replace, remove, or run. They apply only the requested change and keep the configuration consistent.
 
 ### Recommended read-only Git recipes
 
@@ -252,14 +252,14 @@ For file-scoped diffs, force literal pathspec handling, keep Git's external diff
 
 Use the same definition with `"--cached"` immediately after `"diff"` for a `git-diff-staged` command. These are recipes, not defaults: `workspace-register` still creates an empty command map and never injects Git commands automatically.
 
-For project-wide validation, prefer one project-owned command such as `verify` that matches the repository's normal CI entry point. Register that exact command rather than adding a generic command-sequencing feature to the runner.
+For project-wide validation, prefer a single command maintained by the project, such as `verify`, that runs the same checks as normal CI. Register that command rather than adding a general-purpose command sequencer to the runner.
 
 ### Execution output
 
-`run` stores complete bounded stdout/stderr in the runner-owned execution cache and returns only compact metadata:
+`run` stores the full captured standard output and standard error, subject to the output limit, in the runner's execution cache. It returns only the following to the terminal:
 
 - selected workspace ID and command ID;
-- an unguessable timestamped `executionId`;
+- an `executionId` that includes a timestamp and is hard to guess;
 - configured workspace-relative `cwd`;
 - exit code and signal;
 - `timedOut` and `outputTruncated`;
@@ -292,13 +292,13 @@ The cache is temporary observation data, not an audit log. After workspace prefl
 - Commands are started with `spawn(..., shell: false)`.
 - On timeout or output-limit termination, the runner stops the command's POSIX process group, escalating from `SIGTERM` to `SIGKILL` after a fixed grace period so ordinary descendants do not outlive the bounded run. Deliberately detached descendants are outside this guarantee.
 - The shared agent-scoped hook permits declared read, search and edit tools, guards user-level runner control files against edits, and restricts terminal calls to the fixed runner.
-- The hook validates observed Copilot terminal aliases (including `run_in_terminal` and `Bash`) and retains conservative denial checks for legacy aliases (`execute`, `terminal/execute`, `execute/runInTerminal`); unknown tools still fail closed. It emits permission decisions in both hook envelope formats. Static tests do not establish that a particular VS Code/Copilot installation invokes or enforces the hook; inspect actual tool names and verify both allowed and denied execution with `CONF-024` in [`tests/conformance.md`](../../../../tests/conformance.md). Existing installations must reinstall the updated hook and reload their agent session.
+- The hook applies the fixed runner checks to Copilot terminal tools such as `run_in_terminal` and `Bash`. It retains conservative denial checks for `execute`, `terminal/execute`, and `execute/runInTerminal`. It still denies unknown tools and returns permission decisions in both hook envelope formats. Static tests cannot establish whether a real VS Code/Copilot installation invokes the hook and enforces its decision. Use `CONF-015` in the [conformance tests](https://github.com/yaona807/dandori/blob/master/tests/conformance.md) to check the actual tool name and denial result. When upgrading, reinstall the hook and reload the agent session.
 - `output` accepts only a valid execution ID and only resolves output under the current workspace's execution directory; arbitrary paths are not accepted.
 - Execution output is untrusted data and does not grant authority for follow-up commands.
 
 The hook is an additional guard, not an operating-system sandbox. A registered command can still execute project code and produce its own side effects. Review command definitions and use Workspace Trust, normal approvals, and containers when stronger isolation is required.
 
-VS Code hook timeouts are fail-open. The hook uses a 30-second timeout to reduce accidental bypass, but it must not be treated as the sole security boundary.
+If a hook times out in VS Code, the operation may proceed without the hook's denial decision (fail-open). The hook timeout is set to 30 seconds to reduce unintended passes caused by timeouts. Do not rely on the hook alone as a security boundary.
 
 ## Local checks
 

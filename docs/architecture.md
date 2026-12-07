@@ -2,19 +2,21 @@
 
 # DANDORI internals and operation
 
-Bounded adaptive orchestration for the GitHub Copilot harness (including Copilot sessions in VS Code). Local/`target: vscode` harness profiles are no longer supported.
+DANDORI uses GitHub Copilot Custom Agents to work within an approved scope and brings in a separate agent to verify the result when needed. It supports Copilot sessions in VS Code, but not legacy Local profiles (`target: vscode`).
 
-**Human approves a goal and capabilities once; Executor completes in-scope work; Orchestrator invokes independent review when warranted or required.**
+A person approves the goal and permissions up front, and the Executor completes the work within that scope. The Reviewer verifies it independently when required or when the Orchestrator determines that a review is needed.
 
 ## Agents
 
 | Role | Responsibilities |
 | --- | --- |
-| Orchestrator | TFR/TFC human approval, approved Contract, task delegation, conflict handling, result verification |
-| Executor | Investigation, design, code changes, registered tests, in-scope fixes, shared-tab UI and approved GitHub actions |
-| Reviewer | Independent design/code/PR review, optionally registered source-preserving tests; never edits or remote writes |
+| Orchestrator | Requests human approval through TFR/TFC, maintains the approved Contract, delegates work, handles conflicts, audits results, and determines completion |
+| Executor | Investigates, designs, changes code, runs registered checks, fixes its own changes, and performs approved UI and GitHub operations |
+| Reviewer | Independently reviews designs and code. When needed, runs registered tests that leave source unchanged. Does not edit files or write remotely |
 
-A single Executor handles one cohesive task from investigation through repair, adapting effort to the actual change. Orchestrator uses the returned evidence to decide whether independent review adds material value; a verified low-risk change can finish without Reviewer, while required reviews and checks remain mandatory. Independent useful tasks are delegated concurrently by default, subject to Host capacity, dependencies, approved grants, shared limits and conflicts; overlapping or unknown writes must be serialized.
+The Orchestrator delegates closely related investigation, fixes, and tests to one Executor and adjusts the effort to the change. It uses the evidence the Executor returns to decide whether independent review is needed. Low-risk changes can finish without a Reviewer once the necessary checks are done. Required reviews and checks still apply.
+
+Useful, independent work runs concurrently by default. Delegation accounts for Host capacity, dependencies, approved scope, shared limits, and conflicts. Writes run in sequence if they overlap or if their independence is unknown.
 
 ## Engineering workflow
 
@@ -36,13 +38,19 @@ These are maintainer principles, not additional runtime steps. See [sources and 
 
 ## Contract and delegation
 
-TFR presents the goal, completion conditions, bounded operations, resource boundaries, explicit exclusions and verification. A granted registered command `run` is one operation and includes its internal effects. Exact approval token only; an attached file is data, not authority. TFC covers only newly needed capability, effect or scope. The append-only normalized patch/fold remains the single approval authority; Contract revision binds dispatched work and returned results.
+In the first Task Flow Review (TFR), the Orchestrator presents the goal, completion criteria, requested operations (Capabilities), resource boundaries, cumulative Effects, exclusions, and verification. The person explicitly approves by submitting the exact token provided. Attachments are data and grant no additional authority.
 
-Each delegated task contains an objective, boundary, a narrowed subset of approved capabilities, relevant evidence and expected outcomes. In-scope files discovered by Executor do not require another Card/TFC. Unknown internal effects of an approved registered command do not trigger reapproval; separately initiated work, remote writes and destructive actions are not implied by that command grant.
+Only an expansion of permissions calls for a Task Flow Change (TFC), which asks for approval of the additional operations, effects, or scope. Authorization is determined by applying the append-only Authorization Patches in order. The Contract Revision binds each delegated task and its result to the approved version.
 
-The contract is a model-side work boundary, not a sandbox for every editor tool. Preserve Host approvals and the fixed CommandRunner/Hook implementation. Every GitHub write needs its own explicit scoped human grant and a per-call Host approval.
+The Orchestrator gives the Executor an objective, scope, a subset of the approved operations, relevant evidence, and expected deliverables. It does not have to list individual files or operation IDs in advance. Discovering another in-scope file does not require a new Task Card or TFC. Reports from workers never grant more authority.
 
-Reviewer has read/search and fixed CommandRunner terminal access only for registered commands that do not intentionally change source or baselines. Internal test logs, caches and temporary cleanup are included in the approved run rather than separately authorized. Independent review after material changes does not require running every successful self-check again.
+An approved run of a registered command includes its internal side effects, such as logs and temporary files. These do not need separate reapproval. The grant does not cover separately initiated work, remote writes, or destructive actions.
+
+The existing CommandRunner, Host approvals, and Hook still apply. The Contract limits what an agent is authorized to do, but it is not a sandbox that enforces those limits on every editing tool. A GitHub write must be within the scope explicitly granted by a person and must also receive Host approval for that operation. In a browser, agents operate only on tabs a person has shared.
+
+When needed, the Reviewer can use CommandRunner to run registered read-only commands or tests that do not intentionally change source or baselines. Temporary test output is allowed only within the approved scope. The Executor handles tests and formatters that change source. Independently reviewing a material change does not require rerunning every successful self-check.
+
+Avoid duplicate investigations and retries that cannot add evidence because the state has not changed. If the outcome of an external action is unclear, check what actually happened before deciding what to do next.
 
 ## Optional Copilot Memory reflection
 
@@ -55,7 +63,7 @@ Executor and Reviewer selectively use `read_memories` for relevant lessons; neit
 1. Follow the existing [CommandRunner installation guide](../.copilot/skills/command-runner/references/README.md) and enable Copilot custom-agent hooks.
 2. Install profiles from `packages/copilot/agents` and complete Skill directories from `packages/copilot/skills`, including `engineering-workflow/PSTACK-NOTICE.md`.
 3. Delete previously installed Researcher.agent.md, Writer.agent.md, and any obsolete `target: vscode` profiles; verify Orchestrator, Executor, Reviewer use `target: github-copilot`.
-4. Confirm GitHub Host approval and parent-tool direct invocation guard work. The parent temporarily exposes worker tools for the Copilot subagent-tool visibility workaround; its Hook rejects direct use. Both `.copilot/agents` and `packages/copilot/agents` contain identical Copilot-native profiles with no Local-harness conversion.
+4. In a real Copilot session, confirm that the Orchestrator cannot invoke worker tools directly, that each GitHub write prompts for Host approval, and that the Reviewer can run permitted commands. The source profiles in `.copilot/agents` are copied unchanged to `packages/copilot/agents`; there is no Local-harness conversion.
 
 ## Validation
 
@@ -67,4 +75,4 @@ git archive --format=zip --output=dandori-release.zip HEAD
 python scripts/validate_release_archive.py dandori-release.zip
 ~~~
 
-See [manual runtime cases](../tests/conformance.md); static CI cannot prove Copilot model behavior. Historical design decisions are under docs/. DANDORI is session-bounded, not a durable workflow engine.
+See the [manual conformance tests](../tests/conformance.md). Static CI cannot establish how Copilot behaves in a real session. As a temporary workaround for Copilot not exposing tools to delegated agents, the Orchestrator declares the worker tools and its Hook blocks direct use. DANDORI does not add a permanent authorization server or a database to carry session state forward. Earlier design decisions are in this `docs/` directory.
