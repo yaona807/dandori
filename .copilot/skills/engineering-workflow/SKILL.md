@@ -15,7 +15,7 @@ user-invocable: false
 # Engineering Workflow
 
 Adapted from Pstack; see [license and source](PSTACK-NOTICE.md).
-Use only methods that materially help the requested outcome. Adapt effort and depth to complexity, uncertainty and impact. For a clear, localized, low-risk change, make the direct change with sufficient verification; deepen investigation, design or checks only when they add material value or are required. This skill grants no permission.
+Use only methods that materially help the requested outcome. Adapt effort and depth to complexity, uncertainty and impact. For a clear, localized, low-risk change, make the direct change with sufficient verification once the human has agreed to the approach and implementation is delegated; deepen investigation, design or checks only when they add material value or are required. This skill grants no permission.
 
 ## Investigate
 
@@ -25,6 +25,9 @@ Use only methods that materially help the requested outcome. Adapt effort and de
 
 ## Design and change
 
+The shared quality goal is code that a junior engineer familiar with the language can understand, safely modify and verify: correctness, simplicity, self-descriptiveness, semantic grouping, locality, responsibility, abstraction, predictability, minimal state and maintainability. The linked principles index is the authoritative definition; apply the principles together, not as a checklist.
+
+- Propose a concrete approach with material tradeoffs and evidence for human discussion before implementation; answer requested details through the parent as needed. Once the approach is agreed, choose detailed implementation autonomously. Report material departures before affected implementation; do not treat design agreement as additional authority.
 - Optimize for the agreed outcome while preserving explicit requirements, constraints, approved scope and behavior not intended to change. Choose the simplest adequate means where implementation choices are delegated. Report material conflicts with an explicit requirement rather than substituting an alternative without approval.
 - Before consequential interface, state or invariant changes, establish data shapes, contracts and ownership. Prefer structures and types that prevent invalid states.
 - Compare viable alternatives when tradeoffs matter. Use an authorized small experiment only when it can materially resolve uncertainty.

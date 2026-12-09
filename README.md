@@ -12,12 +12,13 @@
   English · <a href="./README_ja.md">日本語</a> · <a href="./LICENSE">MIT License</a>
 </p>
 
-DANDORI coordinates GitHub Copilot Custom Agents from investigation and design through implementation and testing. A person approves the goal, completion criteria, and permitted operations. The agents choose how to work within those limits and can change their approach without asking again, as long as they stay within the approved scope.
+DANDORI coordinates GitHub Copilot Custom Agents from investigation and design through implementation and testing. A person approves the goal, intended design, completion criteria and permitted operations. Agents choose implementation details within the agreed design and approved scope.
 
 [Installation](#installation) · [Usage](#usage) · [Safety and limitations](#safety-and-limitations) · [Documentation](#documentation)
 
 ## Features
 
+- Collaborative design: agents present the intended approach before implementation; people can ask for details and refine it.
 - Bounded autonomy: agents adapt their approach to what they discover and resolve issues within the approved scope.
 - Parallel execution: independent tasks run concurrently by default, with scheduling adjusted for dependencies and conflicting operations.
 - Independent review: the Orchestrator invokes the Reviewer according to the risks and verification needs of a change. Required reviews and checks are never skipped.
@@ -69,9 +70,9 @@ When upgrading an existing DANDORI installation, remove obsolete definitions suc
 
 1. Select `Orchestrator` in Copilot.
 2. Enter a task. For example: "Investigate why the tests are failing and make the necessary fixes."
-3. Review the goal, scope, completion criteria, and verification proposed in the Task Flow Review (TFR).
-4. If you agree, reply with the exact approval token provided.
-5. The Orchestrator delegates the work and reports the results and verification.
+3. Review the proposed design (when known), goal, scope, completion criteria and verification in the Task Flow Review (TFR). Ask questions or correct the approach as needed.
+4. Reply with the exact approval token when you agree. If investigation is needed first, approve the TFR for that work, then discuss and explicitly agree to the proposed design before implementation. Existing permissions need not be approved twice.
+5. The Orchestrator delegates implementation within the agreed design and approved authority, then reports results and verification.
 
 If the approved scope needs to expand, the Orchestrator requests approval for the difference through a Task Flow Change (TFC).
 
@@ -83,7 +84,7 @@ DANDORI operates within a session. It is not a durable workflow engine that pers
 
 ## Design philosophy
 
-Humans decide the goal and permissions; agents choose how to work within them. As models improve, unnecessary mechanisms should be removed while preserving human authority and required verification.
+Humans decide the goal, design direction and permissions; agents propose designs and choose implementation details within the agreement. As models improve, unnecessary mechanisms should be removed while preserving human authority and required verification.
 
 When changing code, DANDORI considers the effort required for the whole team to understand, review, modify, and operate it, not just the speed of the agents.
 
