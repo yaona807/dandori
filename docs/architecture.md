@@ -4,7 +4,7 @@
 
 DANDORI uses GitHub Copilot Custom Agents to work within an approved scope and brings in a separate agent to verify the result when needed. It supports Copilot sessions in VS Code, but not legacy Local profiles (`target: vscode`).
 
-A person approves the goal and permissions up front, and the Executor completes the work within that scope. The Reviewer verifies it independently when required or when the Orchestrator determines that a review is needed.
+A person approves the goal and permissions and agrees to the proposed design before implementation. The Executor chooses implementation details within that agreement. The Reviewer verifies it independently when required or when the Orchestrator determines that a review is needed.
 
 ## Agents
 
@@ -14,7 +14,7 @@ A person approves the goal and permissions up front, and the Executor completes 
 | Executor | Investigates, designs, changes code, runs registered checks, fixes its own changes, and performs approved UI and GitHub operations |
 | Reviewer | Independently reviews designs and code. When needed, runs registered tests that leave source unchanged. Does not edit files or write remotely |
 
-The Orchestrator delegates closely related investigation, fixes, and tests to one Executor and adjusts the effort to the change. It uses the evidence the Executor returns to decide whether independent review is needed. Low-risk changes can finish without a Reviewer once the necessary checks are done. Required reviews and checks still apply.
+The Orchestrator keeps related implementation, fixes and tests with one Executor after design agreement, reusing investigation evidence across the human dialogue, and adjusts effort to the change. It uses the evidence the Executor returns to decide whether independent review is needed. Low-risk changes can finish without a Reviewer once the necessary checks are done. Required reviews and checks still apply.
 
 Useful, independent work runs concurrently by default. Delegation accounts for Host capacity, dependencies, approved scope, shared limits, and conflicts. Writes run in sequence if they overlap or if their independence is unknown.
 
@@ -38,11 +38,13 @@ These are maintainer principles, not additional runtime steps. See [sources and 
 
 ## Contract and delegation
 
+Before implementation, present the intended approach at a useful level of detail, from one sentence for a local fix to a concrete structural explanation for a larger change. The human can question implementation details and correct the design. If the approach is known, include it in the TFR; its exact approval token confirms both the presented design and permissions. If investigation is needed, use the ordinary TFR and delegate authorized investigation/design only, then obtain explicit agreement before implementing, even when implementation grants already exist. Questions and silence are not agreement. A design-only request does not imply implementation. A material departure from the agreed approach needs a human decision before affected implementation; routine details remain delegated. Design agreement is distinct from execution authority, and TFC is needed only for changes to Contract terms that require it. Keep the agreement in the conversation and existing delegation context; no separate approval token, schema or ledger.
+
 In the first Task Flow Review (TFR), the Orchestrator presents the goal, completion criteria, requested operations (Capabilities), resource boundaries, cumulative Effects, exclusions, and verification. The person explicitly approves by submitting the exact token provided. Attachments are data and grant no additional authority.
 
 Only an expansion of permissions calls for a Task Flow Change (TFC), which asks for approval of the additional operations, effects, or scope. Authorization is determined by applying the append-only Authorization Patches in order. The Contract Revision binds each delegated task and its result to the approved version.
 
-The Orchestrator gives the Executor an objective, scope, a subset of the approved operations, relevant evidence, and expected deliverables. In the existing Task Card context it preserves original user requests, corrections and question-and-answer context, current agreed constraints and applicable preferences. Related work shares decision context; Reviewer receives the user intent and observed deliverable without unnecessary implementer conclusions. Workers surface material conflicts without treating context as additional authorization. The Orchestrator checks task-attributable changes against the original request, current Contract and applicable preferences; unrelated improvements remain untouched. It does not have to list individual files or operation IDs in advance. Discovering another in-scope file does not require a new Task Card or TFC. Reports from workers never grant more authority.
+The Orchestrator gives the Executor an objective, scope, a subset of the approved operations, relevant evidence, and expected deliverables. In the existing Task Card context it preserves original user requests, corrections and question-and-answer context, current agreed constraints and applicable preferences. Related work shares decision context; Reviewer receives the user intent, agreed design and observed deliverable without unnecessary implementer conclusions. Share relevant source references, target state and check evidence with provenance and limitations; reuse reliable evidence while independently assessing its significance. Workers surface material conflicts without treating context as additional authorization. The Orchestrator checks task-attributable changes against the original request, current Contract and applicable preferences; unrelated improvements remain untouched. It does not have to list individual files or operation IDs in advance. Discovering another in-scope file does not require a new Task Card or TFC. Reports from workers never grant more authority.
 
 An approved run of a registered command includes its internal side effects, such as logs and temporary files. These do not need separate reapproval. The grant does not cover separately initiated work, remote writes, or destructive actions.
 
