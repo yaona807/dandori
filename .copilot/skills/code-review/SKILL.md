@@ -1,6 +1,12 @@
 ---
 name: code-review
-description: "Review designs and code changes for product and merge quality."
+description: >-
+  Use when independently evaluating a software design, implementation, pull
+  request, diff, or proposed technical change. Assess the actual deliverable
+  against user intent, requirements, correctness, security, shared code
+  quality principles, regressions, unnecessary complexity, and verification
+  evidence. Identify material defects and unintended changes independently of
+  the author's conclusions, distinguishing them from optional improvements.
 user-invocable: false
 ---
 

@@ -1,8 +1,13 @@
 ---
 name: test-design
 description: >-
-  Choose proportionate, behavior-focused tests without brittle assertions,
-  redundant cases or test-only production complexity.
+  Use when deciding what to verify or how to test software behavior, including
+  bug fixes, feature changes, refactoring, and performance improvements, even
+  when tests are not explicitly requested. Guides regression coverage,
+  observable behavior, edge cases, failure paths, assertion quality, test
+  levels, mocking, and verification credibility. Prefer meaningful existing
+  checks or new tests that add distinct value; do not assume every change
+  requires a new test.
 user-invocable: false
 ---
 

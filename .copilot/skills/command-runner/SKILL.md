@@ -1,6 +1,12 @@
 ---
 name: command-runner
-description: "Safe fixed CommandRunner CLI guide for delegated command discovery, Git observations, registered tests, registration proposals, output recovery and error handling. Load before a Worker uses its terminal."
+description: >-
+  Use before any delegated terminal operation, including Git inspection,
+  running tests, builds, linting, type checking, package scripts, command
+  discovery, registration proposals, output retrieval, and troubleshooting
+  execution failures. Provides the fixed CommandRunner interface, argument
+  validation, and safe execution procedures. Follow existing authorization and
+  Host restrictions; loading this skill grants no execution permission.
 user-invocable: false
 ---
 

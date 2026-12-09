@@ -1,6 +1,14 @@
 ---
 name: engineering-workflow
-description: Evidence-driven investigation, design and implementation within delegated goals and permissions.
+description: >-
+  Use when investigating a codebase, understanding existing software behavior,
+  diagnosing bugs, designing features or technical architecture, implementing,
+  modifying, refactoring, or optimizing code. Provides evidence-driven
+  root-cause analysis, sound engineering decisions, and shared code quality
+  principles for correctness, readability, simplicity, responsibility,
+  abstraction, and maintainability. Apply relevant principles even to small
+  code changes or requests that do not explicitly mention engineering quality.
+  Adapt methods to the task's complexity and risk.
 user-invocable: false
 ---
 
