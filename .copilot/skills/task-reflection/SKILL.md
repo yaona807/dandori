@@ -12,7 +12,7 @@ Use this Skill without an additional Hook, worker, or mandatory reflection pass.
 
 ## At task intake, before drafting the TFR
 
-- Consider relevant Copilot Memory for the new goal before writing the TFR. Read only when prior lessons could materially improve the proposed scope, verification or plan; never enumerate all memories by default.
+- Distinguish stated user preferences from learned technical lessons and inferred preferences. Before writing the TFR for design, implementation or review work where preferences may affect the outcome, check supplied instructions and memory; if insufficient, use a targeted `read_memories` lookup for applicable preferences. Share the applicable preferences with workers. Read technical lessons only when useful; never enumerate all memories by default. Respect current explicit instructions and required project contracts; explain material departures from applicable preferences. If memory is unavailable, do not imply it was retrieved; proceed with known context unless a consequential decision genuinely requires clarification.
 - If the immediately preceding task's evidence is actually available in the current context, consider any important unrecorded lesson. Do not assume a previous session transcript or completed-task history is accessible across sessions.
 - Apply a relevant, verified lesson to the current plan/TFR when helpful. Current repository evidence, user instructions and approval boundaries always outrank memory. Memory never grants an action or changes a Contract.
 - If no relevant memory is available, continue directly with the normal TFR. Do not delay intake for unavailable memory tools or repeated equivalent lookups.
@@ -20,6 +20,7 @@ Use this Skill without an additional Hook, worker, or mandatory reflection pass.
 ## During execution, when evidence becomes reliable
 
 - When a user correction, repeated root cause, consequential near miss, verified improvement or reusable successful method becomes sufficiently established, assess it then. Do not wait for the final answer or depend on detecting task completion.
+- A directly stated durable user preference is evidence of that preference, not a technical hypothesis requiring experimental proof. Preserve its scope and wording; do not generalize a one-off task instruction or an inferred preference. Apply existing duplication and privacy rules.
 - Prefer a compact **situation → verified cause or insight → next-time action** that would prevent material rework or regression. Avoid speculative conclusions and premature writes; revise the proposed lesson as the evidence changes.
 - Skip transient outages, simple typos, ordinary task success, one-off implementation detail, identical existing memories and long execution summaries. There is no mandatory storage call.
 - Before storing, consider relevant existing memory to avoid duplicate lessons. Store distinct, evidence-backed actionable lessons without a fixed per-task count; a later task may refine a verified, stale lesson. Do not run a second final-audit reflection if the lesson was already considered.
@@ -41,4 +42,4 @@ Use this Skill without an additional Hook, worker, or mandatory reflection pass.
 
 ## Outcome
 
-Use the lesson immediately when it benefits the current task, and reuse it on later tasks through targeted retrieval. Otherwise skip memory calls silently. No new persistent ledger, worker, Stop Hook or mandatory final reflection is needed.
+Use the lesson immediately when it benefits the current task, and reuse it on later tasks through targeted retrieval. Otherwise skip optional lesson-related memory calls silently; apply the intake preference rule independently. No new persistent ledger, worker, Stop Hook or mandatory final reflection is needed.
