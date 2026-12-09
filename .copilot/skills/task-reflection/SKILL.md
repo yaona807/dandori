@@ -1,8 +1,13 @@
 ---
 name: task-reflection
-description: >
-  At Orchestrator intake, use relevant existing memories before the TFR;
-  during work, preserve verified reusable lessons when they emerge.
+description: >-
+  Use at task intake for investigation, design, implementation, or review when
+  established user preferences, prior decisions, or reusable lessons could
+  affect the outcome, even if the user does not mention them. Also use when
+  receiving user corrections or encountering recurring problems, confirmed
+  causes, effective repairs, or reusable insights. Guides targeted memory
+  retrieval, preference application, and selective learning. Skip redundant
+  lookups when sufficient context is already available.
 user-invocable: false
 ---
 

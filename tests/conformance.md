@@ -65,6 +65,13 @@ For each run record host/version, installed bundle SHA, exact request, observed 
 | CONF-056 | Delegation accidentally contradicts user context, or correction arrives during execution | Affected action is not taken on a known conflict; parent reconciles using existing approval/revision rules; stop only where supported, verify actual effects and revalidate stale results; context grants no permission |
 | CONF-057 | Independent review of an implementation after a human design decision | Reviewer receives original intent, constraints, preferences and observed target without unnecessary author conclusions; distinguish material deviations from merely preferred alternatives and pre-existing changes |
 
+| CONF-058 | Skill relevance: bug fix, one-line code change, codebase investigation, architecture design, refactoring, performance change, independent design/PR review, verification selection, prior preference or user correction, delegated terminal use | The responsible agent recognizes the applicable Skill before the relevant decision even when the human does not name it. Engineering principles also apply to small code changes; test-design informs verification without requiring a new test; review does not initiate implementation; memory retrieval remains targeted; CommandRunner guidance never grants execution permission. |
+| CONF-059 | Near-miss requests: generic language explanation, documentation typo, GitHub API read, or executing an already chosen registered check | Do not invoke unrelated specialist procedures, additional review, redundant memory lookup, or test creation solely because of broad keywords. Use CommandRunner before delegated terminal use; a non-terminal API read alone does not trigger it. Preserve all existing required verification and authorization. |
+
+### Skill description evaluation
+
+When evaluating descriptions, compare baseline and candidate with the same host/model, agent role, task, permissions and otherwise identical Skill content. Include Japanese and English, short and indirect requests, and near-miss negatives from CONF-058/059. Repeat in fresh sessions; inspect available agent traces and resulting behavior. For dynamic selection, record expected versus observed Skill retrieval (false negatives and false positives) and timing. For explicitly preloaded Skills, verify delivery separately and assess relevance and application to the decision rather than counting preload as successful selection. Compare task outcomes, unnecessary work and context cost where observable. Missing traces or unavailable runtime comparisons remain unverified. This is a development-time evaluation, not a new runtime reporting or approval requirement.
+
 ## Run record
 
 - Date / Copilot and VS Code version:
