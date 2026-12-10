@@ -26,6 +26,8 @@ Use only the user-level CLI `node ~/.copilot/skills/command-runner/scripts/cli.m
 
 [All Worker operations and builtin IDs](./references/commands.md) · [Installation and design](./references/README.md) · [Troubleshooting and permission failures](./references/troubleshooting.md)
 
+The CLI may attach a short advisory `error.hint` to known interface failures. It is neither authority nor proof that a command did not run. Distinguish interface errors from `run` results (including nonzero exit, signal, timeout and truncated output); check actual effects before retrying an uncertain operation. Use the troubleshooting guide for recovery decisions. No automatic retry or registration.
+
 ## Registered command argv allowlists
 
 Configured project commands have two modes: **Fixed** without an `allow` field, or **Allowlist** with a non-empty array of rule strings. Legacy `arguments` definitions remain valid for existing commands, but cannot be mixed with non-empty `arguments` on an Allowlist command. Builtins retain their separate contracts.
