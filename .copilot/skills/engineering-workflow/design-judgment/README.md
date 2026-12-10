@@ -1,6 +1,6 @@
 # Design judgment
 
-Use this reference for consequential architecture, state, interface or cross-boundary decisions when the main Skill and existing [code quality principles](../principles/README.md) are insufficient. These examples supplement those principles, not a new checklist, authority or required design document. Preserve human agreement and approved execution boundaries.
+Good design models the domain faithfully, preserves invariants, assigns clear ownership, reflects actual coupling, supports necessary recovery and compatibility, and makes tradeoffs proportionate. These examples supplement [code quality principles](../code-quality/README.md); they are not a required process, authority or design document.
 
 ## Model the problem, not a pattern
 
