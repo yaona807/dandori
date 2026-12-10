@@ -23,7 +23,7 @@ DANDORIはGitHub Copilot Custom Agentsで調査から実装・テストまでを
 - 並列実行: 独立した作業は原則として並行して進め、依存関係や操作の競合がある場合は順序を調整します。
 - 独立レビュー: Orchestratorは変更のリスクと検証の必要性に応じてReviewerに依頼します。必須のレビューや検証は省略しません。
 - コマンド実行の制御: CommandRunnerを通じて、登録済みのコマンドを承認された範囲内で実行します。
-- コード品質: 実装とレビューで共通の[コード品質の10原則](.copilot/skills/engineering-workflow/principles/README.md)を使います。
+- 共通品質: ExecutorとReviewerはコード・テスト・設計の[共通のエンジニアリング原則](.copilot/skills/engineering-workflow/SKILL.md)を使い、厳格な委譲範囲内で具体的な手法を自律的に選びます。
 
 ## 仕組み
 
@@ -62,6 +62,8 @@ cp packages/copilot/agents/*.agent.md ~/.copilot/agents/
 cp -R packages/copilot/skills/. ~/.copilot/skills/
 ```
 
+既存のDANDORIから更新する場合は、由来を確認したうえでDANDORIが配置した旧`test-design`・`code-review` Skillディレクトリのみを取り除きます。旧`engineering-workflow`もDANDORI由来であれば新しい完全なディレクトリに置き換え、旧ファイルを残さないようにします。他のSkillや利用者が独自に変更したファイルは削除しないでください。
+
 続けて[CommandRunnerのセットアップ手順](.copilot/skills/command-runner/references/README_ja.md)に従って初期設定を済ませてください。VS Codeでは `chat.useCustomAgentHooks` を有効にし、Chat DiagnosticsでHookが読み込まれたことを確認します。
 
 既存のDANDORIを更新する場合は、旧Researcher、Writer、Local専用プロファイルなど、不要になった定義を取り除いてください。[移行と動作確認の詳細](docs/architecture_ja.md)も参照してください。
@@ -94,7 +96,7 @@ DANDORIはセッション内の作業を対象とします。セッションを�
 | --- | --- |
 | 承認、委譲、レビュー、Memory、運用の詳細 | [仕組みと運用](docs/architecture_ja.md) |
 | コマンドの登録・実行 | [CommandRunner](.copilot/skills/command-runner/references/README_ja.md) |
-| 実装・レビューの原則 | [コード品質の10原則](.copilot/skills/engineering-workflow/principles/README.md) |
+| 実装・レビューの原則 | [共通のエンジニアリング原則](.copilot/skills/engineering-workflow/SKILL.md) |
 | ハーネスの設計方針と出典 | [設計原則](docs/durable-engineering-principles.md) |
 | 実機での検証 | [適合性テスト](tests/conformance.md) |
 

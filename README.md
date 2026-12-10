@@ -23,7 +23,7 @@ DANDORI coordinates GitHub Copilot Custom Agents from investigation and design t
 - Parallel execution: independent tasks run concurrently by default, with scheduling adjusted for dependencies and conflicting operations.
 - Independent review: the Orchestrator invokes the Reviewer according to the risks and verification needs of a change. Required reviews and checks are never skipped.
 - Controlled command execution: CommandRunner executes registered commands within the approved scope.
-- Code quality: implementation and review follow the same [ten code quality principles](.copilot/skills/engineering-workflow/principles/README.md).
+- Shared engineering values: Executor and Reviewer use the same [engineering principles](.copilot/skills/engineering-workflow/SKILL.md), including code, test and design quality, and choose task-specific methods autonomously within strict delegated boundaries.
 
 ## How it works
 
@@ -62,6 +62,8 @@ cp packages/copilot/agents/*.agent.md ~/.copilot/agents/
 cp -R packages/copilot/skills/. ~/.copilot/skills/
 ```
 
+When upgrading an existing DANDORI installation, remove only the retired DANDORI-owned `test-design` and `code-review` Skill directories after confirming their provenance. Replace the old DANDORI-owned `engineering-workflow` directory with the complete new one rather than merging obsolete files. Preserve unrelated or customized Skills; do not delete the entire user Skills directory.
+
 Then follow the [CommandRunner setup guide](.copilot/skills/command-runner/references/README.md). In VS Code, enable `chat.useCustomAgentHooks` and use Chat Diagnostics to confirm that the hooks are loaded.
 
 When upgrading an existing DANDORI installation, remove obsolete definitions such as Researcher, Writer, and Local-only profiles. See the [migration and validation details](docs/architecture.md).
@@ -94,7 +96,7 @@ When changing code, DANDORI considers the effort required for the whole team to 
 | --- | --- |
 | Approval, delegation, review, Memory, and operation | [Architecture and operation](docs/architecture.md) |
 | Command registration and execution | [CommandRunner](.copilot/skills/command-runner/references/README.md) |
-| Implementation and review principles | [Ten code quality principles](.copilot/skills/engineering-workflow/principles/README.md) |
+| Implementation and review principles | [Shared engineering principles](.copilot/skills/engineering-workflow/SKILL.md) |
 | Harness design principles and sources | [Design principles](docs/durable-engineering-principles.md) |
 | Runtime validation | [Conformance tests](tests/conformance.md) |
 

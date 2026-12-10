@@ -213,11 +213,11 @@ class ValidatorMutationTests(unittest.TestCase):
             self.assert_invalid(repo, "CI workflow may not replace or skip required validation commands")
 
 
-    def test_reviewer_declares_code_review_skill(self):
+    def test_reviewer_declares_engineering_workflow_skill(self):
         temp, repo = self.make_repo()
         with temp:
             path = repo / "packages/copilot/agents/Reviewer.agent.md"
-            path.write_text(path.read_text().replace("  - code-review\n", "", 1))
+            path.write_text(path.read_text().replace("  - engineering-workflow\n", "", 1))
             self.assert_invalid(repo, "outdated bundle file")
 
     def test_ci_write_permissions_are_rejected(self):
@@ -286,23 +286,28 @@ class ValidatorMutationTests(unittest.TestCase):
                 "skills:\n  - task-reflection\n", "", 1))
             self.assert_invalid(repo, "must preload task-reflection Skill")
 
-    def test_executor_requires_test_design_skill(self):
-        temp, repo = self.make_repo()
-        with temp:
-            path = repo / ".copilot/agents/Executor.agent.md"
-            path.write_text(path.read_text().replace("  - test-design\n", "", 1))
-            self.assert_invalid(repo, "Executor: command-runner and test-design Skills required")
+    def test_retired_skills_are_rejected(self):
+        for name in ("test-design", "code-review"):
+            with self.subTest(skill=name):
+                temp, repo = self.make_repo()
+                with temp:
+                    for prefix in (".copilot", "packages/copilot"):
+                        path = repo / prefix / "skills" / name / "SKILL.md"
+                        path.parent.mkdir(parents=True)
+                        path.write_text("---\nname: " + name + "\n---\n")
+                    self.assert_invalid(repo, "retired Skill remains")
 
     def test_executor_requires_engineering_workflow_skill(self):
         temp, repo = self.make_repo()
         with temp:
             path = repo / ".copilot/agents/Executor.agent.md"
             path.write_text(path.read_text().replace("  - engineering-workflow\n", "", 1))
-            self.assert_invalid(repo, "engineering-workflow also required")
+            self.assert_invalid(repo, "Executor: command-runner and engineering-workflow Skills required")
 
     def test_engineering_workflow_required_files(self):
-        for name in ("SKILL.md", "PSTACK-NOTICE.md", "principles/README.md",
-                     "principles/correctness.md"):
+        for name in ("SKILL.md", "PSTACK-NOTICE.md", "code-quality/README.md",
+                     "code-quality/correctness.md", "test-quality/README.md",
+                     "design-judgment/README.md", "REFERENCES.md"):
             with self.subTest(name=name):
                 temp, repo = self.make_repo()
                 with temp:
@@ -320,14 +325,12 @@ class ValidatorMutationTests(unittest.TestCase):
                     path.write_text(path.read_text().replace("user-invocable: false", replacement, 1))
                     self.assert_invalid(repo, "engineering-workflow: invalid Skill identity or metadata")
 
-    def test_test_design_skill_cannot_grant_tools(self):
+    def test_reviewer_requires_shared_engineering_workflow_skill(self):
         temp, repo = self.make_repo()
         with temp:
-            path = repo / ".copilot/skills/test-design/SKILL.md"
-            path.write_text(path.read_text().replace(
-                "user-invocable: false\n",
-                "user-invocable: false\nallowed-tools: [execute]\n", 1))
-            self.assert_invalid(repo, "test-design: invalid Skill identity or elevated tool permissions")
+            path = repo / ".copilot/agents/Reviewer.agent.md"
+            path.write_text(path.read_text().replace("  - engineering-workflow\n", "", 1))
+            self.assert_invalid(repo, "Reviewer: command-runner and engineering-workflow Skills required")
 
     def test_reflection_skill_must_exist(self):
         temp, repo = self.make_repo()
@@ -389,14 +392,17 @@ class ValidatorMutationTests(unittest.TestCase):
             self.assert_invalid(repo, "temporary worker-tool union")
 
 
-    def test_reviewer_diff_first_guidance_is_required(self):
-        temp, repo = self.make_repo()
-        with temp:
-            path = repo / ".copilot/skills/code-review/SKILL.md"
-            path.write_text(path.read_text().replace(
-                "Use targeted search to locate relevant callers, dependencies and tests; ",
-                "", 1))
-            self.assert_invalid(repo, "code-review: missing diff-first investigation rule targeted search")
+    def test_reviewer_complete_scope_is_required(self):
+        for marker in ("complete in-scope diff", "task-attributable changes",
+                       "newly reachable", "Do not stop at the first finding"):
+            with self.subTest(marker=marker):
+                temp, repo = self.make_repo()
+                with temp:
+                    path = repo / ".copilot/agents/Reviewer.agent.md"
+                    content = path.read_text()
+                    self.assertIn(marker, content)
+                    path.write_text(content.replace(marker, "omitted evaluation", 1))
+                    self.assert_invalid(repo, "Reviewer: missing evaluation responsibility " + marker)
 
     def test_verification_evidence_policies_cannot_be_removed(self):
         markers = {
@@ -414,14 +420,17 @@ class ValidatorMutationTests(unittest.TestCase):
                     path.write_text(content.replace(marker, "omitted verification", 1))
                     self.assert_invalid(repo, "missing verification evidence policy")
 
-    def test_review_skill_checks_weakened_verification(self):
-        temp, repo = self.make_repo()
-        with temp:
-            path = repo / ".copilot/skills/code-review/SKILL.md"
-            content = path.read_text()
-            self.assertIn("verification credibility", content)
-            path.write_text(content.replace("verification credibility", "test status", 1))
-            self.assert_invalid(repo, "missing diff-first investigation rule verification credibility")
+    def test_reviewer_checks_weakened_verification(self):
+        for marker in ("verification credibility", "modified criteria alone",
+                       "An unresolved material verification gap is not a pass"):
+            with self.subTest(marker=marker):
+                temp, repo = self.make_repo()
+                with temp:
+                    path = repo / ".copilot/agents/Reviewer.agent.md"
+                    content = path.read_text()
+                    self.assertIn(marker, content)
+                    path.write_text(content.replace(marker, "omitted evaluation", 1))
+                    self.assert_invalid(repo, "Reviewer: missing evaluation responsibility " + marker)
 
     def test_worker_memory_permissions_are_read_only(self):
         for worker in ("Executor", "Reviewer"):

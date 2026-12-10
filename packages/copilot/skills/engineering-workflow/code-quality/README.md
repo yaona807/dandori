@@ -4,7 +4,7 @@ Excellent engineers solve sophisticated problems with simple code. Write code th
 
 Required behavior, correctness, and safety come first. Optimize the combined cost of understanding, changing, and verifying code. Apply the principles together; do not sacrifice one quality goal merely to conform to a particular technique.
 
-Read this index before designing, changing, or reviewing code. Use the summaries to identify relevant principles; read their linked details when a decision depends on guidance beyond the summary. Read the correctness and other affected details before a non-obvious change to parsing, state, concurrency, extension points, or contracts. Revisit related principles when the design changes or a tradeoff emerges. For a clear local change, the index and existing project conventions may be sufficient.
+The principles apply to design, implementation and independent evaluation. Use the summaries and consult details when needed for a sound judgment; adapt depth to the task. No mandatory reading sequence or per-principle report.
 
 | Principle | Decision guide |
 | --- | --- |

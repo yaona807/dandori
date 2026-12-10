@@ -24,9 +24,7 @@ Orchestratorは設計合意後に密接に関連する実装・修正・テス�
 
 後で必要になる判断の理由は必要に応じて既存の正式な記録に残します。レビューでは個人の好みや完璧さより、実質的な改善に注目します。これらの原則で権限を広げたり、必須の検証を緩めたり、レビューや文書作成の義務を増やしたりはしません。
 
-Executorは`engineering-workflow`を読み込み、証拠に基づく原因特定、データモデルの設計、必要十分な検証を行います。高度な要求をシンプルな構造で実現し、既存機構で対応できる軽微な問題に過剰な仕組みを追加しません。Reviewerも設計成果物と重大な過剰設計を評価します。これらの手法は承認済み権限・必須検証を変更しません。[PstackのMITライセンス・出典](../.copilot/skills/engineering-workflow/PSTACK-NOTICE.md)。
-
-ExecutorとReviewerはDANDORI独自の[コード品質の10原則](../.copilot/skills/engineering-workflow/principles/README.md)を共有し、実装・レビュー時に索引と関連する詳細を参照します。
+ExecutorとReviewerは共通の[engineering-workflow](../.copilot/skills/engineering-workflow/SKILL.md)を読み込みます。エンジニアリング思想、コード品質10原則、テスト品質8原則、設計判断の基準を共有し、具体的な作業手法やレビュー観点はタスクから自律的に導出します。独立したtest-design・code-review Skillは廃止します。Orchestratorの厳格な承認・委譲・検証・完了判定とWorkerの権限・責務・独立性・証拠要件・必須検証は維持します。作業順序や技法は固定しません。[PstackのMITライセンス・出典](../.copilot/skills/engineering-workflow/PSTACK-NOTICE.md)。
 
 ## ハーネス設計原則
 
