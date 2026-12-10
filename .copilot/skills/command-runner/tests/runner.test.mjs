@@ -1835,6 +1835,76 @@ function runV2(fixture, cwd, args) {
     {cwd, encoding: 'utf8', env: {...process.env, COPILOT_HOME: fixture.home}});
 }
 
+test('CLI recovery hints preserve error codes and do not retry or grant operations', async () => {
+  await withFixture(async (fixture) => {
+    const configPath = path.join(fixture.home, 'command-runner', 'workspaces.json');
+    const originalConfig = await readFile(configPath, 'utf8');
+    const absent = runV2(fixture, fixture.alpha, ['run', 'missing-command']);
+    assert.equal(absent.status, 2);
+    assert.equal(absent.stdout, '');
+    const failure = JSON.parse(absent.stderr);
+    assert.equal(failure.status, 'error');
+    assert.equal(failure.error.code, 'command_not_registered');
+    assert.equal(typeof failure.error.message, 'string');
+    assert.match(failure.error.hint, /delegated authority/u);
+    assert.equal(await readFile(configPath, 'utf8'), originalConfig);
+    const unknown = runV2(fixture, fixture.alpha, ['unknown-operation']);
+    assert.equal(unknown.status, 2);
+    assert.deepEqual(JSON.parse(unknown.stderr), {
+      status: 'error', error: { code: 'usage', message: 'unknown worker interface operation' },
+    });
+    const success = runV2(fixture, fixture.alpha, ['run', 'sample']);
+    assert.equal(success.status, 0, success.stderr);
+    const result = JSON.parse(success.stdout);
+    assert.equal(result.status, 'completed');
+    assert.equal(result.exitCode, 0);
+    assert.ok(!Object.hasOwn(result, 'hint'));
+    // Inject a backend failure to exercise the facade's unmapped-code and unknown-effect paths.
+    const gateway = path.join(fixture.home, 'skills', 'command-runner', 'scripts', 'gateway.mjs');
+    const emitFailure = async (code, message) => {
+      await writeFile(gateway, 'process.stderr.write(' + JSON.stringify(JSON.stringify({
+        status: 'error', error: {code, message},
+      })) + '); process.exitCode = 2;');
+      return runV2(fixture, fixture.alpha, ['run', 'sample']);
+    };
+    const unrecognized = await emitFailure('future_error', 'new failure');
+    assert.equal(unrecognized.status, 2);
+    assert.deepEqual(JSON.parse(unrecognized.stderr), {
+      status: 'error', error: { code: 'future_error', message: 'new failure' },
+    });
+    const unavailable = await emitFailure('runner_unavailable', 'lost response');
+    assert.equal(unavailable.status, 2);
+    assert.match(JSON.parse(unavailable.stderr).error.hint, /state may be unknown/u);
+    const longMessage = 'x'.repeat(12190);
+    const oversized = await emitFailure('runner_unavailable', longMessage);
+    assert.equal(oversized.status, 2);
+    assert.deepEqual(JSON.parse(oversized.stderr), {
+      status: 'error', error: { code: 'runner_unavailable', message: longMessage },
+    });
+  });
+});
+
+test('CLI command failures remain command results, not interface errors', async () => {
+  await withFixture(async (fixture) => {
+    await writeFile(path.join(fixture.alpha, 'fail.mjs'), 'process.exitCode = 7;');
+    const configPath = path.join(fixture.home, 'command-runner', 'workspaces.json');
+    const config = JSON.parse(await readFile(configPath, 'utf8'));
+    config.workspaces[0].commands.fail = {
+      description: 'Exit nonzero for verification of failure reporting.',
+      run: [process.execPath, 'fail.mjs'], cwd: '.', arguments: {},
+    };
+    await writeFile(configPath, JSON.stringify(config));
+    const response = runV2(fixture, fixture.alpha, ['run', 'fail']);
+    assert.equal(response.status, 0, response.stderr);
+    const result = JSON.parse(response.stdout);
+    assert.equal(result.status, 'failed');
+    assert.equal(result.exitCode, 7);
+    assert.ok(result.executionId);
+    assert.ok(!Object.hasOwn(result, 'error'));
+    assert.ok(!Object.hasOwn(result, 'hint'));
+  });
+});
+
 test('CLI self-onboarding registers only a project root, without caller-supplied workspace ID', async () => {
   await withFixture(async (fixture) => {
     const gamma = path.join(fixture.root, 'gamma');
@@ -1915,6 +1985,7 @@ test('CLI proposes inert npm scripts, activates exact candidate, and detects cha
     const stopped = runV2(fixture, fixture.alpha, ['run', 'test']);
     assert.equal(stopped.status, 2);
     assert.match(stopped.stderr, /stale_script_definition/u);
+    assert.match(JSON.parse(stopped.stderr).error.hint, /existing proposal and approval rules/u);
     const copy = runRunnerWithoutHashes(fixture, fixture.alpha,
       ['run', 'test', '--expected-workspace=alpha']);
     assert.equal(copy.status, 2);

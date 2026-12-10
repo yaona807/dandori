@@ -18,6 +18,7 @@ Use when writing or changing tests, or selecting verification for a meaningful b
 ## Decide whether a new test adds value
 
 - Identify requirements, externally observable contracts, plausible regressions and important failure modes before selecting cases. Do not treat the current implementation output as an authoritative test oracle; flag uncertain or undocumented behavior.
+- Distinguish a diagnostic experiment that discriminates causes from a durable regression check that protects an observable contract. Reuse a diagnostic case as a regression test only when it adds durable value; do not preserve temporary instrumentation or speculative assumptions as production tests. Run experiments only within existing authority and agreed design.
 - Inspect relevant existing tests and their coverage. Add a case only when it catches a distinct, credible failure or protects an important contract. Avoid duplicate cases and targets for test counts or coverage percentages.
 - Prefer high-impact boundaries, errors, state changes and invariants. A justified decision to reuse an existing check or add no test is acceptable; disclose material residual verification gaps.
 

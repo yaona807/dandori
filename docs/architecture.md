@@ -52,7 +52,7 @@ The existing CommandRunner, Host approvals, and Hook still apply. The Contract l
 
 When needed, the Reviewer can use CommandRunner to run registered read-only commands or tests that do not intentionally change source or baselines. Temporary test output is allowed only within the approved scope. The Executor handles tests and formatters that change source. Independently reviewing a material change does not require rerunning every successful self-check.
 
-Avoid duplicate investigations and retries that cannot add evidence because the state has not changed. If the outcome of an external action is unclear, check what actually happened before deciding what to do next.
+Keep the exact approval source, current agreement, revisions, cap usage and unresolved effects; minimize only the delegated working context, never reconstruct authority from Memory or summaries. Use causal evidence to distinguish uncertain failures and the shared design judgment guide for consequential architecture decisions. The optional CLI error hint is advisory, not authority or proof of execution state. Avoid duplicate investigations and retries that cannot add evidence because the state has not changed. If the outcome of an external action is unclear, check what actually happened before deciding what to do next.
 
 ## Optional Copilot Memory reflection
 

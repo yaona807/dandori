@@ -586,4 +586,24 @@ try {
   }
   emit(result);
 }
-catch (e) { process.stderr.write(JSON.stringify({status:'error', error:{code:e.code ?? 'internal_error',message:e.message}})+'\n');process.exitCode=2; }
+catch (e) {
+  const code = e.code ?? 'internal_error';
+  const response = { status: 'error', error: { code, message: e.message } };
+  const hints = {
+    command_not_registered: 'Check available commands within delegated authority; registration and activation need their existing permissions.',
+    stale_listing: 'Refresh the authorized listing before selecting a command.',
+    stale_definition: 'Re-observe the current definition within existing authority before deciding what to do.',
+    stale_script_definition: 'Inspect the changed script; use existing proposal and approval rules if an update is needed.',
+    stale_proposal: 'Re-observe the current definition; do not activate stale content.',
+    workspace_scope_mismatch: 'Report the workspace mismatch; do not change workspace or override the boundary.',
+    execution_cache_full: 'Run was not launched if this is the cache preflight failure; report the capacity limit, do not bypass it.',
+    execution_expired: 'Cached evidence is unavailable; assess other evidence or a necessary safe authorized check.',
+    execution_not_found: 'Cached evidence is unavailable; do not infer the operation did not run.',
+    runner_unavailable: 'Execution state may be unknown; reconcile actual effects before considering a retry.',
+  };
+  const original = JSON.stringify(response) + '\n';
+  if (Object.hasOwn(hints, code)) response.error.hint = hints[code];
+  const candidate = JSON.stringify(response) + '\n';
+  process.stderr.write(Buffer.byteLength(candidate) <= LIMIT ? candidate : original);
+  process.exitCode = 2;
+}
