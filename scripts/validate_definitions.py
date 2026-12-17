@@ -29,11 +29,8 @@ REQUIRED_REPOSITORY_FILES = frozenset({
       for name in ("test-quality/README.md", "design-judgment/README.md", "REFERENCES.md")),
     "packages/copilot/skills/engineering-workflow/SKILL.md",
     "packages/copilot/skills/engineering-workflow/PSTACK-NOTICE.md",
-    *(prefix + "/skills/engineering-workflow/code-quality/" + name
-      for prefix in (".copilot", "packages/copilot")
-      for name in ("README.md", "correctness.md", "simplicity.md", "self-descriptiveness.md",
-                   "semantic-grouping.md", "locality.md", "responsibility.md", "abstraction.md",
-                   "predictability.md", "minimal-state.md", "maintainability.md")),
+    *(prefix + "/skills/engineering-workflow/code-quality/README.md"
+      for prefix in (".copilot", "packages/copilot")),
     ".copilot/skills/command-runner/scripts/cli.mjs",
     ".copilot/skills/command-runner/scripts/hook.mjs",
     ".copilot/skills/command-runner/scripts/orchestrator-guard.mjs",
@@ -369,6 +366,12 @@ def validate_repository(root: Path) -> ValidationResult:
                 and bool(engineering_meta["description"].strip())
                 and engineering_meta.get("user-invocable") is False,
                 "engineering-workflow: invalid Skill identity or metadata", errors)
+
+    code_quality = root / ".copilot/skills/engineering-workflow/code-quality/README.md"
+    if code_quality.is_file():
+        headings = set(code_quality.read_text(encoding="utf-8").splitlines())
+        for heading in ("## Correctness", "## Simplicity", "## Self-descriptiveness", "## Semantic grouping", "## Locality and proximity", "## Responsibility", "## Abstraction", "## Predictability", "## Minimal state", "## Maintainability"):
+            require(heading in headings, "code-quality: missing principle " + heading, errors)
 
     reviewer = root / ".copilot/agents/Reviewer.agent.md"
     if reviewer.is_file():

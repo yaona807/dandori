@@ -35,7 +35,7 @@ Select references based on the work being performed, the decisions being evaluat
 
 Read the applicable references before settling engineering decisions or review conclusions.
 
-- [Code Quality](code-quality/README.md): Source code design, implementation, modification and evaluation.
+- [Code Quality](code-quality/README.md): Source code design, implementation, modification and evaluation. Read the complete guide, which contains all ten principles.
 - [Test Quality](test-quality/README.md): Test design, implementation, modification, verification and evidence evaluation.
 - [Design Judgment](design-judgment/README.md): Software structure, ownership, boundaries and architectural trade-offs.
 
