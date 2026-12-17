@@ -25,16 +25,22 @@ Good engineering delivers the agreed outcome with the simplest sufficient soluti
 - **Team cost:** optimize understanding, review, change, verification, integration, operation and recovery together, not local speed or line count. Preserve useful non-obvious rationale in existing project sources when warranted and authorized.
 - **Proportionality:** match effort to impact and uncertainty; consider credible rare severe failures. Favor existing mechanisms when adequate; no arbitrary quotas, patterns, extra handoffs or ceremonies.
 
-## Code quality
+## Engineering quality standards
 
-Write code a junior engineer familiar with the language can understand, safely modify and verify. The [ten principles](code-quality/README.md) are correctness, simplicity, self-descriptiveness, semantic grouping, locality, responsibility, appropriate abstraction, predictability, minimal state and maintainability. Apply them together; required behavior and safety take precedence.
+The linked references define Dandori's quality criteria, including concrete judgment criteria, trade-offs, exceptions and examples.
 
-## Test quality
+The overview and general engineering knowledge do not replace the applicable reference content.
 
-Good tests have valid independent expectations, fault detection, resilience to behavior-preserving changes, diagnostic precision, repeatability, readability, representativeness and cost-effectiveness. See [test quality](test-quality/README.md). Verification must be credible for actual changed behavior and approved requirements. No test-count or coverage quota; never weaken expectations or checks to obtain a pass.
+Select references based on the work being performed, the decisions being evaluated and their plausible effects, not only problems already identified.
 
-## Design judgment
+Read the applicable references before settling engineering decisions or review conclusions.
 
-Good design reflects the problem domain, preserves invariants, locates responsibilities and state ownership naturally, makes dependencies reflect actual change coupling, and balances compatibility, recovery and tradeoffs against complexity. See [design judgment](design-judgment/README.md).
+- [Code Quality](code-quality/README.md): Source code design, implementation, modification and evaluation.
+- [Test Quality](test-quality/README.md): Test design, implementation, modification, verification and evidence evaluation.
+- [Design Judgment](design-judgment/README.md): Software structure, ownership, boundaries and architectural trade-offs.
 
-Choose task-specific investigation, design, implementation, testing and review methods autonomously. Consult relevant details when needed for sound judgment. These principles are quality requirements, not a checklist, prescribed sequence or additional reporting obligation. Report material gaps without pretending unavailable guidance was applied.
+Read newly applicable references as the work or understanding of its impact changes.
+
+Do not reread content already available in your own current context. Report material reference gaps without claiming unavailable criteria were applied.
+
+These standards define quality, not a fixed problem-solving procedure. Choose methods and investigation depth autonomously.
