@@ -4,7 +4,17 @@ Excellent engineers solve sophisticated problems with simple code. Write code th
 
 Required behavior, correctness, and safety come first. Optimize the combined cost of understanding, changing, and verifying code. Apply the principles together; do not sacrifice one quality goal merely to conform to a particular technique.
 
-The principles apply to design, implementation and independent evaluation. Use the summaries and consult details when needed for a sound judgment; adapt depth to the task. No mandatory reading sequence or per-principle report.
+The table below is an index for selecting principles, not their complete definitions.
+
+The linked documents define concrete judgment criteria, trade-offs, exceptions and examples.
+
+Read the individual principles relevant to the code, decisions and plausible effects being created, changed or evaluated.
+
+Do not limit reference selection to defects already discovered. Use the index to identify principles that could reveal overlooked risks.
+
+The summaries and general engineering knowledge do not replace applicable criteria.
+
+No fixed reading sequence, exhaustive reading or per-principle reporting is required.
 
 | Principle | Decision guide |
 | --- | --- |
