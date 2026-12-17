@@ -306,7 +306,7 @@ class ValidatorMutationTests(unittest.TestCase):
 
     def test_engineering_workflow_required_files(self):
         for name in ("SKILL.md", "PSTACK-NOTICE.md", "code-quality/README.md",
-                     "code-quality/correctness.md", "test-quality/README.md",
+                     "test-quality/README.md",
                      "design-judgment/README.md", "REFERENCES.md"):
             with self.subTest(name=name):
                 temp, repo = self.make_repo()
@@ -314,6 +314,17 @@ class ValidatorMutationTests(unittest.TestCase):
                     relative = ".copilot/skills/engineering-workflow/" + name
                     (repo / relative).unlink()
                     self.assert_invalid(repo, "missing required repository file: " + relative)
+
+    def test_code_quality_principles_required(self):
+        for heading in ("## Correctness", "## Simplicity", "## Self-descriptiveness", "## Semantic grouping", "## Locality and proximity", "## Responsibility", "## Abstraction", "## Predictability", "## Minimal state", "## Maintainability"):
+            with self.subTest(heading=heading):
+                temp, repo = self.make_repo()
+                with temp:
+                    relative = "skills/engineering-workflow/code-quality/README.md"
+                    for prefix in (".copilot", "packages/copilot"):
+                        path = repo / prefix / relative
+                        path.write_text(path.read_text().replace(heading + "\n", "", 1))
+                    self.assert_invalid(repo, "code-quality: missing principle " + heading)
 
     def test_engineering_workflow_cannot_grant_tools(self):
         for field in ("allowed-tools: [execute]", "tools: [edit]", "user-invocable: true"):
